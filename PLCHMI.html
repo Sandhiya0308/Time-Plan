@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Materials</title>
+    <link rel="stylesheet" href="./PLCHMI.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./PLCHMI.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">PL&HMI PROGRAMM OFFICIAL - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 128</div>
+                        <div id="originDate">Origin Date: 03.04.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 03.04.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="67" class="align-middle" style="font-weight: bold;">PLC programing</td>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Pre-Programming Preparation</td>
+                    <td>Is Specifications/Sequence of Operations (SOO) studied?</td>
+                    <td><input type="checkbox" id="SpecificationsNo"></td>
+                    <td><input type="checkbox" id="SpecificationsYes"></td>
+                    <td><input type="text" class="form-control" id="SpecificationsText"></td>
+                    <td><textarea class="form-control" id="SpecificationsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is I/O List and Mapping (Digital, Analog, Specialty I/Os) verified?</td>
+                    <td><input type="checkbox" id="MappingNo"></td>
+                    <td><input type="checkbox" id="MappingYes"></td>
+                    <td><input type="text" class="form-control" id="MappingText"></td>
+                    <td><textarea class="form-control" id="MappingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Communication Protocols (e.g., Modbus, Profinet, Ethernet/IP) Defined?</td>
+                    <td><input type="checkbox" id="ProtocolsYes"></td>
+                    <td><input type="checkbox" id="ProtocolsNo"></td>
+                    <td><input type="text" class="form-control" id="Protocols"></td>
+                    <td><textarea class="form-control" id="ProtocolsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Software Environment Setup</td>
+                    <td>Is customer requested Programming Software Installed and Updated?</td>
+                    <td><input type="checkbox" id="SoftwareNo"></td>
+                    <td><input type="checkbox" id="SoftwareYes"></td>
+                    <td><input type="text" class="form-control" id="SoftwareText"></td>
+                    <td><textarea class="form-control" id="SoftwareRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Appropriate IP Address or Node ID Assigned?</td>
+                    <td><input type="checkbox" id="IPAddressNo"></td>
+                    <td><input type="checkbox" id="IPAddressYes"></td>
+                    <td><input type="text" class="form-control" id="IPAddressText"></td>
+                    <td><textarea class="form-control" id="IPAddressRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Project Backup and Revision Tracking System Created?</td>
+                    <td><input type="checkbox" id="TrackingSysNo"></td>
+                    <td><input type="checkbox" id="TrackingSysYes"></td>
+                    <td><input type="text" class="form-control" id="TrackingSysText"></td>
+                    <td><textarea class="form-control" id="TrackingSysRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Correct PLC Model and Configuration in the Software Seted?</td>
+                    <td><input type="checkbox" id="PLCNo"></td>
+                    <td><input type="checkbox" id="PLCYes"></td>
+                    <td><input type="text" class="form-control" id="PLC"></td>
+                    <td><textarea class="form-control" id="PLCRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="10" class="align-middle" style="font-weight: bold;">PLC Programming Basic Configuration
+                    </td>
+                    <td>Is CPU, I/O Module, and Expansion Configured correctly?</td>
+                    <td><input type="checkbox" id="CPUNo"></td>
+                    <td><input type="checkbox" id="CPUYes"></td>
+                    <td><input type="text" class="form-control" id="CPUText"></td>
+                    <td><textarea class="form-control" id="CPURemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is I/O Addresses and Tags Defined?</td>
+                    <td><input type="checkbox" id="TagsNo"></td>
+                    <td><input type="checkbox" id="TagsYes"></td>
+                    <td><input type="text" class="form-control" id="TagsText"></td>
+                    <td><textarea class="form-control" id="TagsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Ladder Logic/Function Blocks/Structured Text Based selected as per the customer requirement?
+                    </td>
+                    <td><input type="checkbox" id="LadderNo"></td>
+                    <td><input type="checkbox" id="LadderYes"></td>
+                    <td><input type="text" class="form-control" id="LadderText"></td>
+                    <td><textarea class="form-control" id="LadderRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is separate routine considered and logic developed for Interlocks and safety interlock?</td>
+                    <td><input type="checkbox" id="InterlocksNo"></td>
+                    <td><input type="checkbox" id="InterlocksYes"></td>
+                    <td><input type="text" class="form-control" id="InterlocksText"></td>
+                    <td><textarea class="form-control" id="InterlocksRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is scaling done properly for Analog Inputs and Outputs (e.g., 0-10V, 4-20mA)?</td>
+                    <td><input type="checkbox" id="AnalogInputsNo"></td>
+                    <td><input type="checkbox" id="AnalogInputsYes"></td>
+                    <td><input type="text" class="form-control" id="AnalogInputsText"></td>
+                    <td><textarea class="form-control" id="AnalogInputsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is PID Control Loops Implement properly(if required)?</td>
+                    <td><input type="checkbox" id="PIDNo"></td>
+                    <td><input type="checkbox" id="PIDYes"></td>
+                    <td><input type="text" class="form-control" id="PIDText"></td>
+                    <td><textarea class="form-control" id="PIDRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Data Tags for HMI/SCADA Configured?</td>
+                    <td><input type="checkbox" id="HMINo"></td>
+                    <td><input type="checkbox" id="HMIYes"></td>
+                    <td><input type="text" class="form-control" id="HMI"></td>
+                    <td><textarea class="form-control" id="HMIRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Alarm and Event Data Mapped?</td>
+                    <td><input type="checkbox" id="AlarmNo"></td>
+                    <td><input type="checkbox" id="AlarmYes"></td>
+                    <td><input type="text" class="form-control" id="AlarmText"></td>
+                    <td><textarea class="form-control" id="AlarmRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Test HMI/SCADA Connectivity with PLC?</td>
+                    <td><input type="checkbox" id="TestHMIYes"></td>
+                    <td><input type="checkbox" id="TestHMINo"></td>
+                    <td><input type="text" class="form-control" id="TestHMIText"></td>
+                    <td><textarea class="form-control" id="TestHMIRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is User-Friendly HMI Screens (Start/Stop, Alarms, Trends) programmed?</td>
+                    <td><input type="checkbox" id="UserFriendlyYes"></td>
+                    <td><input type="checkbox" id="UserFriendlyNo"></td>
+                    <td><input type="text" class="form-control" id="UserFriendlyText"></td>
+                    <td><textarea class="form-control" id="UserFriendlyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="10" class="align-middle" style="font-weight: bold;">Testing and Debugging</td>
+                    <td>Is Real-Time Clock (RTC)-Based Operations Tested?</td>
+                    <td><input type="checkbox" id="RealTymNo"></td>
+                    <td><input type="checkbox" id="RealTymYes"></td>
+                    <td><input type="text" class="form-control" id="RealTymText"></td>
+                    <td><textarea class="form-control" id="RealTymRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Offline Simulation of PLC Code Tested?</td>
+                    <td><input type="checkbox" id="OfflineNo"></td>
+                    <td><input type="checkbox" id="OfflineYes"></td>
+                    <td><input type="text" class="form-control" id="OfflineText"></td>
+                    <td><textarea class="form-control" id="OfflineRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Logical Flow for Control Sequences verified?</td>
+                    <td><input type="checkbox" id="LogicalFlowNo"></td>
+                    <td><input type="checkbox" id="LogicalFlowYes"></td>
+                    <td><input type="text" class="form-control" id="LogicalFlowText"></td>
+                    <td><textarea class="form-control" id="LogicalFlowRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Debug and Resolve Errors or Warnings in Code verified?</td>
+                    <td><input type="checkbox" id="DebugNo"></td>
+                    <td><input type="checkbox" id="DebugYes"></td>
+                    <td><input type="text" class="form-control" id="DebugText"></td>
+                    <td><textarea class="form-control" id="DebugRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is I/O Testing to Confirm Tag Mapping Performed?</td>
+                    <td><input type="checkbox" id="IOTestingNo"></td>
+                    <td><input type="checkbox" id="IOTestingYes"></td>
+                    <td><input type="text" class="form-control" id="IOTestingText"></td>
+                    <td><textarea class="form-control" id="IOTestingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Interlocks, Alarms, and Emergency Stops tested?</td>
+                    <td><input type="checkbox" id="EmergencyNo"></td>
+                    <td><input type="checkbox" id="EmergencyYes"></td>
+                    <td><input type="text" class="form-control" id="EmergencyText"></td>
+                    <td><textarea class="form-control" id="EmergencyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Proper Tagging and Labelling of Cables and Wires considered?</td>
+                    <td><input type="checkbox" id="WiresConsiNo"></td>
+                    <td><input type="checkbox" id="WiresConsiYes"></td>
+                    <td><input type="text" class="form-control" id="WiresConsiText"></td>
+                    <td><textarea class="form-control" id="WiresConsiRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is All safety signals and safety stop verified?</td>
+                    <td><input type="checkbox" id="SafetySignalsNo"></td>
+                    <td><input type="checkbox" id="SafetySignalsYes"></td>
+                    <td><input type="text" class="form-control" id="SafetySignalsText"></td>
+                    <td><textarea class="form-control" id="SafetySignalsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Communication with HMI/SCADA Systems verified?</td>
+                    <td><input type="checkbox" id="HMISCADAYes"></td>
+                    <td><input type="checkbox" id="HMISCADANo"></td>
+                    <td><input type="text" class="form-control" id="HMISCADAText"></td>
+                    <td><textarea class="form-control" id="HMISCADARemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Performed Functional Testing for All Operations?</td>
+                    <td><input type="checkbox" id="FuncTestingNo"></td>
+                    <td><input type="checkbox" id="FuncTestingYes"></td>
+                    <td><input type="text" class="form-control" id="FuncTestingText"></td>
+                    <td><textarea class="form-control" id="FuncTestingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="6" class="align-middle" style="font-weight: bold;">Documentation</td>
+                    <td>Is PLC program with Comments updated?</td>
+                    <td><input type="checkbox" id="CommentsNo"></td>
+                    <td><input type="checkbox" id="CommentsYes"></td>
+                    <td><input type="text" class="form-control" id="CommentsText"></td>
+                    <td><textarea class="form-control" id="CommentsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is I/O Mapping Table and Addressing Documented?</td>
+                    <td><input type="checkbox" id="AddressingDocNo"></td>
+                    <td><input type="checkbox" id="AddressingDocYes"></td>
+                    <td><input type="text" class="form-control" id="AddressingDocText"></td>
+                    <td><textarea class="form-control" id="AddressingDocRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Sequence of Operations (SOO) Documented?</td>
+                    <td><input type="checkbox" id="SOONo"></td>
+                    <td><input type="checkbox" id="SOOYes"></td>
+                    <td><input type="text" class="form-control" id="SOOText"></td>
+                    <td><textarea class="form-control" id="SOORemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Alarm and Fault Handling Summary Documented?</td>
+                    <td><input type="checkbox" id="FaultHandlingNo"></td>
+                    <td><input type="checkbox" id="FaultHandlingYes"></td>
+                    <td><input type="text" class="form-control" id="FaultHandlingText"></td>
+                    <td><textarea class="form-control" id="FaultHandlingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Operating manual prepared?</td>
+                    <td><input type="checkbox" id="OprManualNo"></td>
+                    <td><input type="checkbox" id="OprManualYes"></td>
+                    <td><input type="text" class="form-control" id="OprManualText"></td>
+                    <td><textarea class="form-control" id="OprManualRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Backuped of Final Code and HMI Project Files?</td>
+                    <td><input type="checkbox" id="FinalCodeNo"></td>
+                    <td><input type="checkbox" id="FinalCodeYes"></td>
+                    <td><input type="text" class="form-control" id="FinalCodeText"></td>
+                    <td><textarea class="form-control" id="FinalCodeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Handover and Buyoff</td>
+                    <td>Is Operator Training on System Functions conducted? Note: training sheet must be signed by customer </td>
+                    <td><input type="checkbox" id="TrainingSheetNo"></td>
+                    <td><input type="checkbox" id="TrainingSheetYes"></td>
+                    <td><input type="text" class="form-control" id="TrainingSheetText"></td>
+                    <td><textarea class="form-control" id="TrainingSheetRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Trouble shooting and operating manual handed over?</td>
+                    <td><input type="checkbox" id="ShootingNo"></td>
+                    <td><input type="checkbox" id="ShootingYes"></td>
+                    <td><input type="text" class="form-control" id="ShootingText"></td>
+                    <td><textarea class="form-control" id="ShootingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Preventive maintenance plan handed over?</td>
+                    <td><input type="checkbox" id="PreventiveNo"></td>
+                    <td><input type="checkbox" id="PreventiveYes"></td>
+                    <td><input type="text" class="form-control" id="PreventiveText"></td>
+                    <td><textarea class="form-control" id="PreventiveRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Pre-Development</td>
+                    <td>Is information collected I/O List and Tag Mapping from PLC Program?</td>
+                    <td><input type="checkbox" id="InfoCollectedNo"></td>
+                    <td><input type="checkbox" id="InfoCollectedYes"></td>
+                    <td><input type="text" class="form-control" id="InfoCollectedText"></td>
+                    <td><textarea class="form-control" id="InfoCollectedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is planned the number of screens required ?</td>
+                    <td><input type="checkbox" id="PlannedNumNo"></td>
+                    <td><input type="checkbox" id="PlannedNumYes"></td>
+                    <td><input type="text" class="form-control" id="PlannedNumText"></td>
+                    <td><textarea class="form-control" id="PlannedNumRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Validated colour schemes and design standards with the client as well as resolution and aspect ratio for the HMI screen?</td>
+                    <td><input type="checkbox" id="ColorSchemeYes"></td>
+                    <td><input type="checkbox" id="ColorSchemeNo"></td>
+                    <td><input type="text" class="form-control" id="ColorSchemeText"></td>
+                    <td><textarea class="form-control" id="ColorSchemeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="5" class="align-middle" style="font-weight: bold;">Screen Design</td>
+                    <td>Is a clear and user-friendly navigation structure created?(e.g., menu buttons)</td>
+                    <td><input type="checkbox" id="NavigationYes"></td>
+                    <td><input type="checkbox" id="NavigationNo"></td>
+                    <td><input type="text" class="form-control" id="NavigationText"></td>
+                    <td><textarea class="form-control" id="NavigationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is consistent layouts and colour schemes across all screens Used?</td>
+                    <td><input type="checkbox" id="LayoutsAcrossNo"></td>
+                    <td><input type="checkbox" id="LayoutsAcrossYes"></td>
+                    <td><input type="text" class="form-control" id="LayoutsAcrossText"></td>
+                    <td><textarea class="form-control" id="LayoutsAcrossRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Avoid clutter and ensure optimal spacing of elements</td>
+                    <td><input type="checkbox" id="ClutterNo"></td>
+                    <td><input type="checkbox" id="ClutterYes"></td>
+                    <td><input type="text" class="form-control" id="ClutterText"></td>
+                    <td><textarea class="form-control" id="ClutterRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Ensure important data and controls are prominently displayed</td>
+                    <td><input type="checkbox" id="ImportantNo"></td>
+                    <td><input type="checkbox" id="ImportantYes"></td>
+                    <td><input type="text" class="form-control" id="ImportantText"></td>
+                    <td><textarea class="form-control" id="ImportantRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Home Screen: Summary of key system data and navigation links are available?</td>
+                    <td><input type="checkbox" id="HomeScreenNo"></td>
+                    <td><input type="checkbox" id="HomeScreenYes"></td>
+                    <td><input type="text" class="form-control" id="HomeScreenText"></td>
+                    <td><textarea class="form-control" id="HomeScreenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="6" class="align-middle" style="font-weight: bold;">Communication Systems</td>
+                    <td>Process Overview Screen: Visual representation of the system or process is available?</td>
+                    <td><input type="checkbox" id="OverViewNo"></td>
+                    <td><input type="checkbox" id="OverViewYes"></td>
+                    <td><input type="text" class="form-control" id="OverViewText"></td>
+                    <td><textarea class="form-control" id="OverViewRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Control Screens: For starting/stopping equipment and setting parameters are available?</td>
+                    <td><input type="checkbox" id="CtrlScreenNo"></td>
+                    <td><input type="checkbox" id="CtrlScreenYes"></td>
+                    <td><input type="text" class="form-control" id="CtrlScreenText"></td>
+                    <td><textarea class="form-control" id="CtrlScreenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Alarm Screen: Display current and historical alarms with timestamps and statuses are available?</td>
+                    <td><input type="checkbox" id="AlarmScreenNo"></td>
+                    <td><input type="checkbox" id="AlarmScreenYes"></td>
+                    <td><input type="text" class="form-control" id="AlarmScreenText"></td>
+                    <td><textarea class="form-control" id="AlarmScreenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Trend/Graph Screens: Show real-time and historical data trends for critical parameters are available?</td>
+                    <td><input type="checkbox" id="GraphScreenNo"></td>
+                    <td><input type="checkbox" id="GraphScreenYes"></td>
+                    <td><input type="text" class="form-control" id="GraphScreenText"></td>
+                    <td><textarea class="form-control" id="GraphScreenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Settings Screen: Parameter adjustments and system configurations (with password protection) are available?</td>
+                    <td><input type="checkbox" id="SetScreenNo"></td>
+                    <td><input type="checkbox" id="SetScreenYes"></td>
+                    <td><input type="text" class="form-control" id="SetScreenText"></td>
+                    <td><textarea class="form-control" id="SetScreenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Diagnostics Screen: PLC communication status, hardware errors, and system health are available?</td>
+                    <td><input type="checkbox" id="DiagScreenNo"></td>
+                    <td><input type="checkbox" id="DiagScreenYes"></td>
+                    <td><input type="text" class="form-control" id="DiagScreenText"></td>
+                    <td><textarea class="form-control" id="DiagScreenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">HMI Functionality</td>
+                    <td>Tag Configuration: Verify all tags are correctly mapped between the PLC and HMI</td>
+                    <td><input type="checkbox" id="TapConfigNo"></td>
+                    <td><input type="checkbox" id="TapConfigYes"></td>
+                    <td><input type="text" class="form-control" id="TapConfigText"></td>
+                    <td><textarea class="form-control" id="TapConfigRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Buttons and Controls: Test all buttons for proper functionality (e.g., start, stop, reset), Verify multi-state objects (e.g., lamps, indicators) for all conditions, Ensure interlocks are in place to prevent unsafe operations</td>
+                    <td><input type="checkbox" id="BtnCtrlsnNo"></td>
+                    <td><input type="checkbox" id="BtnCtrlsnYes"></td>
+                    <td><input type="text" class="form-control" id="BtnCtrlsnText"></td>
+                    <td><textarea class="form-control" id="BtnCtrlsnRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Alarms: Enable acknowledgment and logging for alarms. Display clear and descriptive alarm messages</td>
+                    <td><input type="checkbox" id="AlarmMsgNo"></td>
+                    <td><input type="checkbox" id="AlarmMsgYes"></td>
+                    <td><input type="text" class="form-control" id="AlarmMsgText"></td>
+                    <td><textarea class="form-control" id="AlarmMsgRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Pop-Ups: Create pop-up screens for critical operations (e.g., confirmation dialogs, warnings).
+                        Test all pop-ups for proper appearance and functionality</td>
+                    <td><input type="checkbox" id="POpUpNo"></td>
+                    <td><input type="checkbox" id="POpUpYes"></td>
+                    <td><input type="text" class="form-control" id="POpUpText"></td>
+                    <td><textarea class="form-control" id="POpUpRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Security</td>
+                    <td>Implement user login functionality with role-based access levels (e.g., Operator, Admin)</td>
+                    <td><input type="checkbox" id="UserLoginNo"></td>
+                    <td><input type="checkbox" id="UserLoginYes"></td>
+                    <td><input type="text" class="form-control" id="UserLoginText"></td>
+                    <td><textarea class="form-control" id="UserLoginRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Password-protect critical settings or operations</td>
+                    <td><input type="checkbox" id="PassProtectNo"></td>
+                    <td><input type="checkbox" id="PassProtectYes"></td>
+                    <td><input type="text" class="form-control" id="PassProtectText"></td>
+                    <td><textarea class="form-control" id="PassProtectRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Verify proper access restrictions for each user level</td>
+                    <td><input type="checkbox" id="RestrictionsNo"></td>
+                    <td><input type="checkbox" id="RestrictionsYes"></td>
+                    <td><input type="text" class="form-control" id="RestrictionsText"></td>
+                    <td><textarea class="form-control" id="RestrictionsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Communication and Integration</td>
+                    <td>Verify communication between HMI and PLC (e.g., Profinet, Modbus TCP)</td>
+                    <td><input type="checkbox" id="VerifyNo"></td>
+                    <td><input type="checkbox" id="VerifyYes"></td>
+                    <td><input type="text" class="form-control" id="VerifyText"></td>
+                    <td><textarea class="form-control" id="VerifyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Test data exchange for all critical variables</td>
+                    <td><input type="checkbox" id="TestDataNo"></td>
+                    <td><input type="checkbox" id="TestDataYes"></td>
+                    <td><input type="text" class="form-control" id="TestDataText"></td>
+                    <td><textarea class="form-control" id="TestDataRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check response times for HMI actions (e.g., button presses)</td>
+                    <td><input type="checkbox" id="HMIActionsNo"></td>
+                    <td><input type="checkbox" id="HMIActionsYes"></td>
+                    <td><input type="text" class="form-control" id="HMIActionsText"></td>
+                    <td><textarea class="form-control" id="HMIActionsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Validate communication with third-party devices (e.g., SCADA, databases)</td>
+                    <td><input type="checkbox" id="ThirdPartyNo"></td>
+                    <td><input type="checkbox" id="ThirdPartyYes"></td>
+                    <td><input type="text" class="form-control" id="ThirdPartyText"></td>
+                    <td><textarea class="form-control" id="ThirdPartyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Testing</td>
+                    <td>Functional Testing: Simulate the HMI program with the PLC (e.g., TIA Portal simulation).Test all control and navigation buttons. Verify accuracy of displayed data (tags, trends, alarms)</td>
+                    <td><input type="checkbox" id="SimulateHMINo"></td>
+                    <td><input type="checkbox" id="SimulateHMIYes"></td>
+                    <td><input type="text" class="form-control" id="SimulateHMIText"></td>
+                    <td><textarea class="form-control" id="SimulateHMIRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Usability Testing: Ensure the interface is easy to understand and operate. Validate font sizes and element visibility for all users. Verify touchscreen responsiveness and alignment</td>
+                    <td><input type="checkbox" id="UsabilityTestingNo"></td>
+                    <td><input type="checkbox" id="UsabilityTestingYes"></td>
+                    <td><input type="text" class="form-control" id="UsabilityTestingText"></td>
+                    <td><textarea class="form-control" id="UsabilityTestingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Performance Testing:Check the loading time for all screens,Test how the HMI handles simultaneous commands or alarms,Verify smooth operation under normal and peak load conditions</td>
+                    <td><input type="checkbox" id="PerformTestingNo"></td>
+                    <td><input type="checkbox" id="PerformTestingYes"></td>
+                    <td><input type="text" class="form-control" id="PerformTestingText"></td>
+                    <td><textarea class="form-control" id="PerformTestingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Documentation</td>
+                    <td>Create an HMI navigation map or flowchart</td>
+                    <td><input type="checkbox" id="FlowchartNo"></td>
+                    <td><input type="checkbox" id="FlowchartYes"></td>
+                    <td><input type="text" class="form-control" id="FlowchartText"></td>
+                    <td><textarea class="form-control" id="FlowchartRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Document all tag mappings and screen descriptions</td>
+                    <td><input type="checkbox" id="TagMappingNo"></td>
+                    <td><input type="checkbox" id="TagMappingYes"></td>
+                    <td><input type="text" class="form-control" id="TagMappingText"></td>
+                    <td><textarea class="form-control" id="TagMappingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Provide detailed instructions for operators and maintenance staff</td>
+                    <td><input type="checkbox" id="OperatorsNo"></td>
+                    <td><input type="checkbox" id="OperatorsYes"></td>
+                    <td><input type="text" class="form-control" id="OperatorsText"></td>
+                    <td><textarea class="form-control" id="OperatorsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

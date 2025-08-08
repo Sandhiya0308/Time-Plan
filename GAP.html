@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAP List</title>
+    <link rel="stylesheet" href="./GAP.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./GAP.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">GAP LIST - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 105</div>
+                        <div id="originDate">Origin Date: 01.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 01.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="12" class="align-middle" style="font-weight: bold;">List Creation</td>
+                    <td rowspan="12" class="align-middle" style="font-weight: bold;">Comparison</td>
+                    <td>Has the RFQ from customer studied?</td>
+                    <td><input type="checkbox" id="RFQNo"></td>
+                    <td><input type="checkbox" id="RFQYes"></td>
+                    <td><input type="text" class="form-control" id="RFQText"></td>
+                    <td><textarea class="form-control" id="RFQRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Has the TCO from Sales and application studied?</td>
+                    <td><input type="checkbox" id="TCONo"></td>
+                    <td><input type="checkbox" id="TCOYes"></td>
+                    <td><input type="text" class="form-control" id="TCOText"></td>
+                    <td><textarea class="form-control" id="TCORemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Scope of supply between RFQ and TCO is same / doesn't have any differences?</td>
+                    <td><input type="checkbox" id="RFQ&TCOYes"></td>
+                    <td><input type="checkbox" id="RFQ&TCONo"></td>
+                    <td><input type="text" class="form-control" id="RFQ&TCOText"></td>
+                    <td><textarea class="form-control" id="RFQ&TCORemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check wether all the requirements of customer in RFQ is addressed in TCO?</td>
+                    <td><input type="checkbox" id="RequirementsNo"></td>
+                    <td><input type="checkbox" id="RequirementsYes"></td>
+                    <td><input type="text" class="form-control" id="RequirementsText"></td>
+                    <td><textarea class="form-control" id="RequirementsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check wether the Prove out criterial in RFQ and TCO Matches</td>
+                    <td><input type="checkbox" id="CriterialNo"></td>
+                    <td><input type="checkbox" id="CriterialYes"></td>
+                    <td><input type="text" class="form-control" id="CriterialText"></td>
+                    <td><textarea class="form-control" id="CriterialRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check the Cycle time requirement in RFQ matches our TCO</td>
+                    <td><input type="checkbox" id="CycleTimeNo"></td>
+                    <td><input type="checkbox" id="CycleTimeYes"></td>
+                    <td><input type="text" class="form-control" id="CycleTimeText"></td>
+                    <td><textarea class="form-control" id="CycleTimeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Have we mentioned Gap list from CFT team that is unressolved?</td>
+                    <td><input type="checkbox" id="GapListNo"></td>
+                    <td><input type="checkbox" id="GapListYes"></td>
+                    <td><input type="text" class="form-control" id="GapListText"></td>
+                    <td><textarea class="form-control" id="GapListRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>If any requirements in RFQ vs TCO has a mismatch ,is it mentioned in the GAP list.?</td>
+                    <td><input type="checkbox" id="MismatchNo"></td>
+                    <td><input type="checkbox" id="MismatchYes"></td>
+                    <td><input type="text" class="form-control" id="MismatchText"></td>
+                    <td><textarea class="form-control" id="MismatchRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Does the gaplist has covered all the gaps listed during Kick off and CFT reviews?</td>
+                    <td><input type="checkbox" id="KickOffNo"></td>
+                    <td><input type="checkbox" id="KickOffYes"></td>
+                    <td><input type="text" class="form-control" id="KickOffText"></td>
+                    <td><textarea class="form-control" id="KickOffRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is all the details, date and Project numbers are mentioned in the gap list</td>
+                    <td><input type="checkbox" id="MentionedNo"></td>
+                    <td><input type="checkbox" id="MentionedYes"></td>
+                    <td><input type="text" class="form-control" id="MentionedText"></td>
+                    <td><textarea class="form-control" id="MentionedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Has the gap list is reviewed with your immediate reporting member?</td>
+                    <td><input type="checkbox" id="ReportingNo"></td>
+                    <td><input type="checkbox" id="ReportingYes"></td>
+                    <td><input type="text" class="form-control" id="ReportingText"></td>
+                    <td><textarea class="form-control" id="ReportingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Packaging</td>
+                    <td><input type="checkbox" id="PackagingNo"></td>
+                    <td><input type="checkbox" id="PackagingYes"></td>
+                    <td><input type="text" class="form-control" id="PackagingText"></td>
+                    <td><textarea class="form-control" id="PackagingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

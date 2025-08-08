@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Materials</title>
+    <link rel="stylesheet" href="./EleDrawing.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./EleDrawing.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">ELECTRICAL DRAWING - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 127</div>
+                        <div id="originDate">Origin Date: 03.04.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 03.04.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="45" class="align-middle" style="font-weight: bold;">Electrical Drawing</td>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Drawing Standards and Compliance</td>
+                    <td>Is Conformance with Applicable Standards (e.g., IEC, IEEE, NEC, ISO, BS, DIN, etc.)?</td>
+                    <td><input type="checkbox" id="ConformanceNo"></td>
+                    <td><input type="checkbox" id="ConformanceYes"></td>
+                    <td><input type="text" class="form-control" id="ConformanceText"></td>
+                    <td><textarea class="form-control" id="ConformanceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is units clearly specified?</td>
+                    <td><input type="checkbox" id="UnitsNo"></td>
+                    <td><input type="checkbox" id="UnitsYes"></td>
+                    <td><input type="text" class="form-control" id="UnitsText"></td>
+                    <td><textarea class="form-control" id="UnitsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Scale Indicated and Accurate?</td>
+                    <td><input type="checkbox" id="ScaleYes"></td>
+                    <td><input type="checkbox" id="ScaleNo"></td>
+                    <td><input type="text" class="form-control" id="ScaleText"></td>
+                    <td><textarea class="form-control" id="ScaleRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Title Block and Documentation</td>
+                    <td>Is Title Block Complete with Relevant Information (Project Name, Client, Revision, etc.)?</td>
+                    <td><input type="checkbox" id="InformationNo"></td>
+                    <td><input type="checkbox" id="InformationYes"></td>
+                    <td><input type="text" class="form-control" id="InformationText"></td>
+                    <td><textarea class="form-control" id="InformationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Drawing Index or Table of Contents amiable (for multi-page drawings)?</td>
+                    <td><input type="checkbox" id="AmiableNo"></td>
+                    <td><input type="checkbox" id="AmiableYes"></td>
+                    <td><input type="text" class="form-control" id="AmiableText"></td>
+                    <td><textarea class="form-control" id="AmiableRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Revision History Clearly Documented ?</td>
+                    <td><input type="checkbox" id="RevHistoryNo"></td>
+                    <td><input type="checkbox" id="RevHistoryYes"></td>
+                    <td><input type="text" class="form-control" id="RevHistoryText"></td>
+                    <td><textarea class="form-control" id="RevHistoryRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Notes and special instruction clearly mentioned?</td>
+                    <td><input type="checkbox" id="SplInstructionNo"></td>
+                    <td><input type="checkbox" id="SplInstructionYes"></td>
+                    <td><input type="text" class="form-control" id="SplInstructionText"></td>
+                    <td><textarea class="form-control" id="SplInstructionRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="6" class="align-middle" style="font-weight: bold;">Single Line diagram</td>
+                    <td>Is Accurate Representation of Power Distribution System considered?</td>
+                    <td><input type="checkbox" id="AccurateRepNo"></td>
+                    <td><input type="checkbox" id="AccurateRepYes"></td>
+                    <td><input type="text" class="form-control" id="AccurateRepText"></td>
+                    <td><textarea class="form-control" id="AccurateRepRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Transformer Details considered properly (Rating, Voltage, Phases, etc.)?</td>
+                    <td><input type="checkbox" id="TransformerNo"></td>
+                    <td><input type="checkbox" id="TransformerYes"></td>
+                    <td><input type="text" class="form-control" id="TransformerText"></td>
+                    <td><textarea class="form-control" id="TransformerRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is cable sizing and types indicated properly?</td>
+                    <td><input type="checkbox" id="CableSizeNo"></td>
+                    <td><input type="checkbox" id="CableSizeYes"></td>
+                    <td><input type="text" class="form-control" id="CableSizeText"></td>
+                    <td><textarea class="form-control" id="CableSizeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Load List Included (Motors, Lights, Outlets, etc.)?</td>
+                    <td><input type="checkbox" id="LoadListNo"></td>
+                    <td><input type="checkbox" id="LoadListYes"></td>
+                    <td><input type="text" class="form-control" id="LoadListText"></td>
+                    <td><textarea class="form-control" id="LoadListRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Power Source (Main Supply, Generators, UPS, etc.) Clearly Marked?</td>
+                    <td><input type="checkbox" id="PowerSrcNo"></td>
+                    <td><input type="checkbox" id="PowerSrcYes"></td>
+                    <td><input type="text" class="form-control" id="PowerSrcText"></td>
+                    <td><textarea class="form-control" id="PowerSrcRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Circuit Breaker and Fuse selected and mentioned properly?</td>
+                    <td><input type="checkbox" id="BreakerNo"></td>
+                    <td><input type="checkbox" id="BreakerYes"></td>
+                    <td><input type="text" class="form-control" id="BreakerText"></td>
+                    <td><textarea class="form-control" id="BreakerRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="5" class="align-middle" style="font-weight: bold;">Schematic Diagrams</td>
+                    <td>Is Logical Flow of Circuits and Connections available?</td>
+                    <td><input type="checkbox" id="LogicalFlowNo"></td>
+                    <td><input type="checkbox" id="LogicalFlowYes"></td>
+                    <td><input type="text" class="form-control" id="LogicalFlowText"></td>
+                    <td><textarea class="form-control" id="LogicalFlowRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Correct Symbol Used for Components (Switches, Relays, Contactors, etc.)?</td>
+                    <td><input type="checkbox" id="SymbolNo"></td>
+                    <td><input type="checkbox" id="SymbolYes"></td>
+                    <td><input type="text" class="form-control" id="SymbolText"></td>
+                    <td><textarea class="form-control" id="SymbolRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Control Circuit and Power Circuit Clearly Differentiated?</td>
+                    <td><input type="checkbox" id="DifferentiatedNo"></td>
+                    <td><input type="checkbox" id="DifferentiatedYes"></td>
+                    <td><input type="text" class="form-control" id="DifferentiatedText"></td>
+                    <td><textarea class="form-control" id="DifferentiatedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Voltage and Current Ratings of Devices Indicated?</td>
+                    <td><input type="checkbox" id="VoltageNo"></td>
+                    <td><input type="checkbox" id="VoltageYes"></td>
+                    <td><input type="text" class="form-control" id="VoltageText"></td>
+                    <td><textarea class="form-control" id="VoltageRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Numbering of Wires, Components, and Terminals Clearly Shown?</td>
+                    <td><input type="checkbox" id="ComponentsNo"></td>
+                    <td><input type="checkbox" id="ComponentsYes"></td>
+                    <td><input type="text" class="form-control" id="ComponentsText"></td>
+                    <td><textarea class="form-control" id="ComponentsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="5" class="align-middle" style="font-weight: bold;">Wiring Diagrams</td>
+                    <td>Is Accurate Layout of Wiring Routes and Connection Points mentioned properly?</td>
+                    <td><input type="checkbox" id="RoutesNo"></td>
+                    <td><input type="checkbox" id="RoutesYes"></td>
+                    <td><input type="text" class="form-control" id="RoutesText"></td>
+                    <td><textarea class="form-control" id="RoutesRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Proper Tagging and Labelling of Cables and Wires considered?</td>
+                    <td><input type="checkbox" id="TaggingNo"></td>
+                    <td><input type="checkbox" id="TaggingYes"></td>
+                    <td><input type="text" class="form-control" id="TaggingText"></td>
+                    <td><textarea class="form-control" id="TaggingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Terminal Blocks Properly Numbered and Cross-Referenced?</td>
+                    <td><input type="checkbox" id="TerminalBlkYes"></td>
+                    <td><input type="checkbox" id="TerminalBlkNo"></td>
+                    <td><input type="text" class="form-control" id="TerminalBlkText"></td>
+                    <td><textarea class="form-control" id="TerminalBlkRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Separation of Low-Voltage and High-Voltage Circuits considered?</td>
+                    <td><input type="checkbox" id="LowHighYes"></td>
+                    <td><input type="checkbox" id="LowHighNo"></td>
+                    <td><input type="text" class="form-control" id="LowHighText"></td>
+                    <td><textarea class="form-control" id="LowHighRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Cable Tray or Conduit Routing Clearly Shown?</td>
+                    <td><input type="checkbox" id="ConduitYes"></td>
+                    <td><input type="checkbox" id="ConduitNo"></td>
+                    <td><input type="text" class="form-control" id="ConduitText"></td>
+                    <td><textarea class="form-control" id="ConduitRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="6" class="align-middle" style="font-weight: bold;">Panel Layout Drawings</td>
+                    <td>Is Accurate Layout of Components Inside Panels considered (Breakers, Relays, PLCs, etc.)?</td>
+                    <td><input type="checkbox" id="InsidePanelNo"></td>
+                    <td><input type="checkbox" id="InsidePanelYes"></td>
+                    <td><input type="text" class="form-control" id="InsidePanelText"></td>
+                    <td><textarea class="form-control" id="InsidePanelRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Dimensions and Clearances Shown correctly?</td>
+                    <td><input type="checkbox" id="DimensionsNo"></td>
+                    <td><input type="checkbox" id="DimensionsYes"></td>
+                    <td><input type="text" class="form-control" id="DimensionsText"></td>
+                    <td><textarea class="form-control" id="DimensionsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Labels for Components Matching Schematic Diagram?</td>
+                    <td><input type="checkbox" id="SchematicDiagNo"></td>
+                    <td><input type="checkbox" id="SchematicDiagYes"></td>
+                    <td><input type="text" class="form-control" id="SchematicDiagText"></td>
+                    <td><textarea class="form-control" id="SchematicDiagRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Accessible for all the equipments inside the panel?</td>
+                    <td><input type="checkbox" id="AccessibleNo"></td>
+                    <td><input type="checkbox" id="AccessibleYes"></td>
+                    <td><input type="text" class="form-control" id="AccessibleText"></td>
+                    <td><textarea class="form-control" id="AccessibleRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Provision for Future Expansion Indicated?</td>
+                    <td><input type="checkbox" id="ExpansionNo"></td>
+                    <td><input type="checkbox" id="ExpansionYes"></td>
+                    <td><input type="text" class="form-control" id="ExpansionText"></td>
+                    <td><textarea class="form-control" id="ExpansionRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Heat Dissipation or Ventilation Considered?</td>
+                    <td><input type="checkbox" id="HeatNo"></td>
+                    <td><input type="checkbox" id="HeatYes"></td>
+                    <td><input type="text" class="form-control" id="HeatText"></td>
+                    <td><textarea class="form-control" id="HeatRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="align-middle" style="font-weight: bold;">Grounding and Earthing</td>
+                    <td>Is Earthing Points and Ground Busbars Indicated? And required earthing value mentioned?</td>
+                    <td><input type="checkbox" id="BusbarsNo"></td>
+                    <td><input type="checkbox" id="BusbarsYes"></td>
+                    <td><input type="text" class="form-control" id="BusbarsText"></td>
+                    <td><textarea class="form-control" id="BusbarsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Grounding Symbols Clearly Shown.  Panel and equipment earth is separated?</td>
+                    <td><input type="checkbox" id="SeparatedNo"></td>
+                    <td><input type="checkbox" id="SeparatedYes"></td>
+                    <td><input type="text" class="form-control" id="SeparatedText"></td>
+                    <td><textarea class="form-control" id="SeparatedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Cable and Conduit Details</td>
+                    <td>Is Cable Types, Sizes, and Ratings Specified ?</td>
+                    <td><input type="checkbox" id="RatingsSpecifyNo"></td>
+                    <td><input type="checkbox" id="RatingsSpecifyYes"></td>
+                    <td><input type="text" class="form-control" id="RatingsSpecifyText"></td>
+                    <td><textarea class="form-control" id="RatingsSpecifyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Cable Routing and Lengths Indicated?</td>
+                    <td><input type="checkbox" id="LengthsIndicateNo"></td>
+                    <td><input type="checkbox" id="LengthsIndicateYes"></td>
+                    <td><input type="text" class="form-control" id="LengthsIndicateText"></td>
+                    <td><textarea class="form-control" id="LengthsIndicateRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Conduit and Gland Types and Sizes Specified?</td>
+                    <td><input type="checkbox" id="GlandNo"></td>
+                    <td><input type="checkbox" id="GlandYes"></td>
+                    <td><input type="text" class="form-control" id="GlandText"></td>
+                    <td><textarea class="form-control" id="GlandRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Cable Schedule Included?</td>
+                    <td><input type="checkbox" id="CableScheduleNo"></td>
+                    <td><input type="checkbox" id="CableScheduleYes"></td>
+                    <td><input type="text" class="form-control" id="CableScheduleText"></td>
+                    <td><textarea class="form-control" id="CableScheduleRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="5" class="align-middle" style="font-weight: bold;">Protection Devices</td>
+                    <td>Is Circuit Breaker and Fuse Ratings Indicated?</td>
+                    <td><input type="checkbox" id="CircuitBreakNo"></td>
+                    <td><input type="checkbox" id="CircuitBreakYes"></td>
+                    <td><input type="text" class="form-control" id="CircuitBreakText"></td>
+                    <td><textarea class="form-control" id="CircuitBreakRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Overload and Short-Circuit Protection Shown?</td>
+                    <td><input type="checkbox" id="ProtectionNo"></td>
+                    <td><input type="checkbox" id="ProtectionYes"></td>
+                    <td><input type="text" class="form-control" id="ProtectionText"></td>
+                    <td><textarea class="form-control" id="ProtectionRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Proper Placement of E-Stops or Emergency Cut-Offs? Like Gate switch, Light curtain, etc.</td>
+                    <td><input type="checkbox" id="EStopsNo"></td>
+                    <td><input type="checkbox" id="EStopsYes"></td>
+                    <td><input type="text" class="form-control" id="EStopsText"></td>
+                    <td><textarea class="form-control" id="EStopsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is safety wiring followed sil4 & Ple or Sil3 &Pld considered based on the application?</td>
+                    <td><input type="checkbox" id="SafetyWiringNo"></td>
+                    <td><input type="checkbox" id="SafetyWiringYes"></td>
+                    <td><input type="text" class="form-control" id="SafetyWiringText"></td>
+                    <td><textarea class="form-control" id="SafetyWiringRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Surge Protection Devices Indicated?</td>
+                    <td><input type="checkbox" id="SurgeNo"></td>
+                    <td><input type="checkbox" id="SurgeYes"></td>
+                    <td><input type="text" class="form-control" id="SurgeText"></td>
+                    <td><textarea class="form-control" id="SurgeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Communication Systems</td>
+                    <td>Is Network Cable Routes (Ethernet, Fiber Optic, etc.) Shown?</td>
+                    <td><input type="checkbox" id="NetCableNo"></td>
+                    <td><input type="checkbox" id="NetCableYes"></td>
+                    <td><input type="text" class="form-control" id="NetCableText"></td>
+                    <td><textarea class="form-control" id="NetCableRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Connection Points for PLCs, HMIs, and SCADA Systems Indicated?</td>
+                    <td><input type="checkbox" id="SCADANo"></td>
+                    <td><input type="checkbox" id="SCADAYes"></td>
+                    <td><input type="text" class="form-control" id="SCADAText"></td>
+                    <td><textarea class="form-control" id="SCADARemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Communication Protocols (e.g., Modbus, Profinet) Noted?</td>
+                    <td><input type="checkbox" id="ModbusNo"></td>
+                    <td><input type="checkbox" id="ModbusYes"></td>
+                    <td><input type="text" class="form-control" id="ModbusText"></td>
+                    <td><textarea class="form-control" id="ModbusRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="align-middle" style="font-weight: bold;">As Build Drawing</td>
+                    <td>Is drawing updated as per field?</td>
+                    <td><input type="checkbox" id="UpdatedNo"></td>
+                    <td><input type="checkbox" id="UpdatedYes"></td>
+                    <td><input type="text" class="form-control" id="UpdatedText"></td>
+                    <td><textarea class="form-control" id="UpdatedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is latest backup stored in server?</td>
+                    <td><input type="checkbox" id="BackupNo"></td>
+                    <td><input type="checkbox" id="BackupYes"></td>
+                    <td><input type="text" class="form-control" id="BackupText"></td>
+                    <td><textarea class="form-control" id="BackupRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

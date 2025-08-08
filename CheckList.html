@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            background: linear-gradient(135deg, #007bff, #6610f2);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            margin-top: 50px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            color: #000;
+        }
+
+        .header {
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            color: #2e3474;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4),
+                -3px -3px 5px rgba(255, 255, 255, 0.2);
+            transform: perspective(500px) rotateX(10deg);
+        }
+
+        .table {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background-color: #6610f2;
+            color: white;
+            font-size: 18px;
+        }
+
+        .table tbody tr {
+            transition: 0.3s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f1f1;
+            transform: scale(1.02);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #007bff;
+            transition: 0.3s;
+        }
+
+        .Func {
+            text-decoration: none;
+            font-weight: 600;
+            color: #007bff !important;
+            transition: 0.3s;
+        }
+
+        .Sno {
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+            transform: scale(1.1);
+        }
+
+        .Design {
+            font-weight: bold;
+            font-size: x-large;
+            /* color: #2e3474; */
+            color: #000;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4),
+                -3px -3px 5px rgba(255, 255, 255, 0.2);
+            transform: perspective(500px) rotateX(10deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">Index Page</div>
+
+        <!-- Design - Mechanical Table -->
+        <label class="Design">Design Mechanical</label>
+
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>S.NO</th>
+                    <th>Function</th>
+                    <th>Check List</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- <tr onclick="window.location.href='./Content/test.html'" style="cursor: pointer;">
+                    <td class="Sno">1</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/test.html">Major BOM</a></td>
+                </tr> -->
+
+                <!-- Design Controls Rows re-indexed -->
+                <tr onclick="window.location.href='./Content/BOM.html'" style="cursor: pointer;">
+                    <td class="Sno">1</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/BOM.html">Major BOM</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/CGA.html'" style="cursor: pointer;">
+                    <td class="Sno">2</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/CGA.html">Concept GA</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/Drawing.html'" style="cursor: pointer;">
+                    <td class="Sno">3</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/Drawing.html">Drawings</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/ETP.html'" style="cursor: pointer;">
+                    <td class="Sno">4</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/ETP.html">ETP</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/GAP.html'" style="cursor: pointer;">
+                    <td class="Sno">5</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/GAP.html">GAP List</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/Indent.html'" style="cursor: pointer;">
+                    <td class="Sno">6</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/Indent.html">Indent</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/SubAssembly.html'" style="cursor: pointer;">
+                    <td class="Sno">7</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/SubAssembly.html">Sub Assembly list</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/TCO.html'" style="cursor: pointer;">
+                    <td class="Sno">8</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/TCO.html">Techno Commercial Offer</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/PTP.html'" style="cursor: pointer;">
+                    <td class="Sno">9</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/PTP.html">Project Time Plan</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/CTC.html'" style="cursor: pointer;">
+                    <td class="Sno">10</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/CTC.html">Cycle Time Chart</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/ProcessFlow.html'" style="cursor: pointer;">
+                    <td class="Sno">11</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/ProcessFlow.html">Process Flow</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/DWB.html'" style="cursor: pointer;">
+                    <td class="Sno">12</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/DWB.html">Design Work Book</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/Model.html'" style="cursor: pointer;">
+                    <td class="Sno">13</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/Model.html">3D Model</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/DFMEA.html'" style="cursor: pointer;">
+                    <td class="Sno">14</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/DFMEA.html">DFMEA</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/FPC.html'" style="cursor: pointer;">
+                    <td class="Sno">15</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/FPC.html">Fluid Power Circuit</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/FGA.html'" style="cursor: pointer;">
+                    <td class="Sno">16</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/FGA.html">Final General Assembly Drawing</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/DuctLayout.html'" style="cursor: pointer;">
+                    <td class="Sno">17</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/DuctLayout.html">Duct Layout</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/DAP.html'" style="cursor: pointer;">
+                    <td class="Sno">18</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/DAP.html">DAP</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/AssyDrawing.html'" style="cursor: pointer;">
+                    <td class="Sno">19</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/AssyDrawing.html">Assembly Drawing</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/MechBOM.html'" style="cursor: pointer;">
+                    <td class="Sno">20</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/MechBOM.html">BOM</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/Manuall.html'" style="cursor: pointer;">
+                    <td class="Sno">21</td>
+                    <td class="Func">Design - Mechanical</td>
+                    <td><a href="./Content/Manuall.html">Manual</a></td>
+                </tr>
+            </tbody>
+        </table><br>
+
+        <!-- Design Controls Table -->
+        <label class="Design">Design Controls</label>
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>S.NO</th>
+                    <th>Function</th>
+                    <th>Check List</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Design Controls Rows re-indexed -->
+                <tr onclick="window.location.href='./ChkBom.html'" style="cursor: pointer;">
+                    <td class="Sno">1</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./ChkBom.html">Major BOM</a></td>
+                </tr>
+                <tr onclick="window.location.href='./ChkTCO.html'" style="cursor: pointer;">
+                    <td class="Sno">2</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./ChkTCO.html">TCO</a></td>
+                </tr>
+                <tr onclick="window.location.href='./ChkPTL.html'" style="cursor: pointer;">
+                    <td class="Sno">3</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./ChkPTL.html">Project Schedule</a></td>
+                </tr>
+                <tr onclick="window.location.href='./ChkMDC.html'" style="cursor: pointer;">
+                    <td class="Sno">4</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./ChkMDC.html">Mechanical Design</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/EleDesign.html'" style="cursor: pointer;">
+                    <td class="Sno">5</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./Content/EleDesign.html">Electrical Design</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/EleDrawing.html'" style="cursor: pointer;">
+                    <td class="Sno">6</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./Content/EleDrawing.html">Electrical Drawing</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/PLCHMI.html'" style="cursor: pointer;">
+                    <td class="Sno">7</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./Content/PLCHMI.html">PL&HMI Programm Official</a></td>
+                </tr>
+                <tr onclick="window.location.href='./Content/RBTPro.html'" style="cursor: pointer;">
+                    <td class="Sno">8</td>
+                    <td class="Func">Design - Controls</td>
+                    <td><a href="./Content/RBTPro.html">Robot Programming Offline</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</body>
+
+</html>
+
+<script>
+    localStorage.setItem('logoPath', 'data:image/png;base64, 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');
+</script>

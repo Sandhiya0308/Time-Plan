@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Materials</title>
+    <link rel="stylesheet" href="./RBTPro.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./RBTPro.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">ROBOT PROGRAMMING OFFLINE - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 129</div>
+                        <div id="originDate">Origin Date: 13.05.2025</div>
+                        <div>Revision No: 02</div>
+                        <div>Revision Date: 13.05.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="25" class="align-middle" style="font-weight: bold;">Robot programing</td>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Program Setup & Compatibility</td>
+                    <td>Verify the correct robot model and controller version</td>
+                    <td><input type="checkbox" id="RobotModelNo"></td>
+                    <td><input type="checkbox" id="RobotModelYes"></td>
+                    <td><input type="text" class="form-control" id="RobotModelText"></td>
+                    <td><textarea class="form-control" id="RobotModelRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Ensure the software environment matches the real-world setup</td>
+                    <td><input type="checkbox" id="RealWorldNo"></td>
+                    <td><input type="checkbox" id="RealWorldYes"></td>
+                    <td><input type="text" class="form-control" id="RealWorldText"></td>
+                    <td><textarea class="form-control" id="RealWorldRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Import the correct 3D model of the workspace and fixtures</td>
+                    <td><input type="checkbox" id="DModelYes"></td>
+                    <td><input type="checkbox" id="DModelNo"></td>
+                    <td><input type="text" class="form-control" id="DModelText"></td>
+                    <td><textarea class="form-control" id="DModelRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Path Planning & Tooling</td>
+                    <td>Check tool calibration and TCP (Tool Center Point) settings</td>
+                    <td><input type="checkbox" id="CalibrationNo"></td>
+                    <td><input type="checkbox" id="CalibrationYes"></td>
+                    <td><input type="text" class="form-control" id="CalibrationText"></td>
+                    <td><textarea class="form-control" id="CalibrationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Ensure all waypoints are correctly placed and reachable</td>
+                    <td><input type="checkbox" id="WayPointsNo"></td>
+                    <td><input type="checkbox" id="WayPointsYes"></td>
+                    <td><input type="text" class="form-control" id="WayPointsText"></td>
+                    <td><textarea class="form-control" id="WayPointsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Validate motion paths to prevent collisions</td>
+                    <td><input type="checkbox" id="MotionPathNo"></td>
+                    <td><input type="checkbox" id="MotionPathYes"></td>
+                    <td><input type="text" class="form-control" id="MotionPathText"></td>
+                    <td><textarea class="form-control" id="MotionPathRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Dress pack simulation validation</td>
+                    <td><input type="checkbox" id="DressNo"></td>
+                    <td><input type="checkbox" id="DressYes"></td>
+                    <td><input type="text" class="form-control" id="DressText"></td>
+                    <td><textarea class="form-control" id="DressRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Speeds, Accelerations & Motion Types
+                    </td>
+                    <td>Set appropriate speeds and accelerations for each movement</td>
+                    <td><input type="checkbox" id="AccelerationNo"></td>
+                    <td><input type="checkbox" id="AccelerationYes"></td>
+                    <td><input type="text" class="form-control" id="AccelerationText"></td>
+                    <td><textarea class="form-control" id="AccelerationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Verify the correct motion type (linear, joint, or circular)</td>
+                    <td><input type="checkbox" id="LinearNo"></td>
+                    <td><input type="checkbox" id="LinearYes"></td>
+                    <td><input type="text" class="form-control" id="LinearText"></td>
+                    <td><textarea class="form-control" id="LinearRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Ensure smooth transitions between points</td>
+                    <td><input type="checkbox" id="SmoothNo"></td>
+                    <td><input type="checkbox" id="SmoothYes"></td>
+                    <td><input type="text" class="form-control" id="SmoothText"></td>
+                    <td><textarea class="form-control" id="SmoothRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Safety & Collision Avoidance</td>
+                    <td>Perform collision detection and clearance checks</td>
+                    <td><input type="checkbox" id="CollisionDetectNo"></td>
+                    <td><input type="checkbox" id="CollisionDetectYes"></td>
+                    <td><input type="text" class="form-control" id="CollisionDetectText"></td>
+                    <td><textarea class="form-control" id="CollisionDetectRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Validate emergency stop functions and safety zones</td>
+                    <td><input type="checkbox" id="SafetyZoneNo"></td>
+                    <td><input type="checkbox" id="SafetyZoneYes"></td>
+                    <td><input type="text" class="form-control" id="SafetyZoneText"></td>
+                    <td><textarea class="form-control" id="SafetyZoneRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check for workspace limitations and avoid singularities</td>
+                    <td><input type="checkbox" id="SingularitiesNo"></td>
+                    <td><input type="checkbox" id="SingularitiesYes"></td>
+                    <td><input type="text" class="form-control" id="SingularitiesText"></td>
+                    <td><textarea class="form-control" id="SingularitiesRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Input/Output (I/O) & Communication
+                    </td>
+                    <td>Test digital and analog I/O signals</td>
+                    <td><input type="checkbox" id="TestDigiNo"></td>
+                    <td><input type="checkbox" id="TestDigiYes"></td>
+                    <td><input type="text" class="form-control" id="TestDigiText"></td>
+                    <td><textarea class="form-control" id="TestDigiRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Ensure proper handshaking with external devices</td>
+                    <td><input type="checkbox" id="HandShakingNo"></td>
+                    <td><input type="checkbox" id="HandShakingYes"></td>
+                    <td><input type="text" class="form-control" id="HandShakingText"></td>
+                    <td><textarea class="form-control" id="HandShakingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Verify sensor integration (if applicable)</td>
+                    <td><input type="checkbox" id="SensorIntYes"></td>
+                    <td><input type="checkbox" id="SensorIntNo"></td>
+                    <td><input type="text" class="form-control" id="SensorIntText"></td>
+                    <td><textarea class="form-control" id="SensorIntRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Program Verification & Simulation
+                    </td>
+                    <td>Run the full program in simulation mode</td>
+                    <td><input type="checkbox" id="FullProgNo"></td>
+                    <td><input type="checkbox" id="FullProgYes"></td>
+                    <td><input type="text" class="form-control" id="FullProgText"></td>
+                    <td><textarea class="form-control" id="FullProgRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check for errors or unexpected behaviors</td>
+                    <td><input type="checkbox" id="ErrorsNo"></td>
+                    <td><input type="checkbox" id="ErrorsYes"></td>
+                    <td><input type="text" class="form-control" id="ErrorsText"></td>
+                    <td><textarea class="form-control" id="ErrorsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Optimize cycle time while maintaining safety</td>
+                    <td><input type="checkbox" id="CycleNo"></td>
+                    <td><input type="checkbox" id="CycleYes"></td>
+                    <td><input type="text" class="form-control" id="CycleText"></td>
+                    <td><textarea class="form-control" id="CycleRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Cycle Time & Process Optimization
+                    </td>
+                    <td>Measure cycle time and identify bottlenecks</td>
+                    <td><input type="checkbox" id="BottleNecksNo"></td>
+                    <td><input type="checkbox" id="BottleNecksYes"></td>
+                    <td><input type="text" class="form-control" id="BottleNecksText"></td>
+                    <td><textarea class="form-control" id="BottleNecksRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Optimize movements to reduce execution time without compromising safety</td>
+                    <td><input type="checkbox" id="MovementsNo"></td>
+                    <td><input type="checkbox" id="MovementsYes"></td>
+                    <td><input type="text" class="form-control" id="MovementsText"></td>
+                    <td><textarea class="form-control" id="MovementsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Balance loads and ensure process synchronization</td>
+                    <td><input type="checkbox" id="BalLoadNo"></td>
+                    <td><input type="checkbox" id="BalLoadYes"></td>
+                    <td><input type="text" class="form-control" id="BalLoadText"></td>
+                    <td><textarea class="form-control" id="BalLoadRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Final Verification & Handover</td>
+                    <td>Document all system configurations and parameters</td>
+                    <td><input type="checkbox" id="ParametersNo"></td>
+                    <td><input type="checkbox" id="ParametersYes"></td>
+                    <td><input type="text" class="form-control" id="ParametersText"></td>
+                    <td><textarea class="form-control" id="ParametersRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Train operators and maintenance personnel on safe robot operation</td>
+                    <td><input type="checkbox" id="TrainOpeNo"></td>
+                    <td><input type="checkbox" id="TrainOpeYes"></td>
+                    <td><input type="text" class="form-control" id="TrainOpeText"></td>
+                    <td><textarea class="form-control" id="TrainOpeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Provide backup files for programs and configurations</td>
+                    <td><input type="checkbox" id="BackUpNo"></td>
+                    <td><input type="checkbox" id="BackUpYes"></td>
+                    <td><input type="text" class="form-control" id="BackUpText"></td>
+                    <td><textarea class="form-control" id="BackUpRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

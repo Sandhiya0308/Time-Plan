@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing</title>
+    <link rel="stylesheet" href="./Drawing.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./Drawing.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">PART DRAWING - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 103</div>
+                        <div id="originDate">Origin Date: 01.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 01.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="14" class="align-middle" style="font-weight: bold;">General</td>
+                    <td rowspan="14" class="align-middle" style="font-weight: bold;">Drawing Checking</td>
+                    <td>All features dimensions to be mentioned</td>
+                    <td><input type="checkbox" id="DimensionsNo"></td>
+                    <td><input type="checkbox" id="DimensionsYes"></td>
+                    <td><input type="text" class="form-control" id="DimensionsText"></td>
+                    <td><textarea class="form-control" id="DimensionsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is drawing number present as per Nomenclature</td>
+                    <td><input type="checkbox" id="NomenclatureNo"></td>
+                    <td><input type="checkbox" id="NomenclatureYes"></td>
+                    <td><input type="text" class="form-control" id="NomenclatureText"></td>
+                    <td><textarea class="form-control" id="NomenclatureRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is project number mentioned</td>
+                    <td><input type="checkbox" id="ProNumYes"></td>
+                    <td><input type="checkbox" id="ProNumNo"></td>
+                    <td><input type="text" class="form-control" id="ProNumText"></td>
+                    <td><textarea class="form-control" id="ProNumRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the right material available?</td>
+                    <td><input type="checkbox" id="RightMatNo"></td>
+                    <td><input type="checkbox" id="RightMatYes"></td>
+                    <td><input type="text" class="form-control" id="RightMatText"></td>
+                    <td><textarea class="form-control" id="RightMatRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>If revised revision number mentioned?</td>
+                    <td><input type="checkbox" id="RevisionNo"></td>
+                    <td><input type="checkbox" id="RevisionNoYes"></td>
+                    <td><input type="text" class="form-control" id="RevisionNoText"></td>
+                    <td><textarea class="form-control" id="RevisionNoRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Presence of revision table</td>
+                    <td><input type="checkbox" id="RevisionTableNo"></td>
+                    <td><input type="checkbox" id="RevisionTableYes"></td>
+                    <td><input type="text" class="form-control" id="RevisionTableText"></td>
+                    <td><textarea class="form-control" id="RevisionTableRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is part weight available in kg?</td>
+                    <td><input type="checkbox" id="KGNo"></td>
+                    <td><input type="checkbox" id="KGYes"></td>
+                    <td><input type="text" class="form-control" id="KGText"></td>
+                    <td><textarea class="form-control" id="KGRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is surface finish mentioned as per requirement</td>
+                    <td><input type="checkbox" id="SurfaceNo"></td>
+                    <td><input type="checkbox" id="SurfaceYes"></td>
+                    <td><input type="text" class="form-control" id="SurfaceText"></td>
+                    <td><textarea class="form-control" id="SurfaceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is hardening process and spec mentioned</td>
+                    <td><input type="checkbox" id="HardeningNo"></td>
+                    <td><input type="checkbox" id="HardeningYes"></td>
+                    <td><input type="text" class="form-control" id="HardeningText"></td>
+                    <td><textarea class="form-control" id="HardeningRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Painting or coating mentioned</td>
+                    <td><input type="checkbox" id="PaintingNo"></td>
+                    <td><input type="checkbox" id="PaintingYes"></td>
+                    <td><input type="text" class="form-control" id="PaintingText"></td>
+                    <td><textarea class="form-control" id="PaintingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Stepped shaft seating place undercut should be provided</td>
+                    <td><input type="checkbox" id="UndercutNo"></td>
+                    <td><input type="checkbox" id="UndercutYes"></td>
+                    <td><input type="text" class="form-control" id="UndercutText"></td>
+                    <td><textarea class="form-control" id="UndercutRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Bearing hub concentricity and perpendicularity to the budding face (Datum) need to check</td>
+                    <td><input type="checkbox" id="ConcentricityNo"></td>
+                    <td><input type="checkbox" id="ConcentricityYes"></td>
+                    <td><input type="text" class="form-control" id="ConcentricityText"></td>
+                    <td><textarea class="form-control" id="ConcentricityRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Isometric view added</td>
+                    <td><input type="checkbox" id="IsometricNo"></td>
+                    <td><input type="checkbox" id="IsometricYes"></td>
+                    <td><input type="text" class="form-control" id="IsometricText"></td>
+                    <td><textarea class="form-control" id="IsometricRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Painting or coating finish mentioned (Glossy, Mat, Natural)</td>
+                    <td><input type="checkbox" id="CoatingNo"></td>
+                    <td><input type="checkbox" id="CoatingYes"></td>
+                    <td><input type="text" class="form-control" id="CoatingText"></td>
+                    <td><textarea class="form-control" id="CoatingRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="11" class="align-middle" style="font-weight: bold;">Machining</td>
+                    <td rowspan="11" class="align-middle" style="font-weight: bold;">Drawing Checking</td>
+                    <td>Appropriate GD&T Provided?</td>
+                    <td><input type="checkbox" id="GD&TNo"></td>
+                    <td><input type="checkbox" id="GD&TYes"></td>
+                    <td><input type="text" class="form-control" id="GD&TText"></td>
+                    <td><textarea class="form-control" id="GD&TRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Datum provided as per machining feasibility?</td>
+                    <td><input type="checkbox" id="DatumNo"></td>
+                    <td><input type="checkbox" id="DatumYes"></td>
+                    <td><input type="text" class="form-control" id="DatumText"></td>
+                    <td><textarea class="form-control" id="DatumRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Surface finish provided in the area based on application?</td>
+                    <td><input type="checkbox" id="AreaBasedNo"></td>
+                    <td><input type="checkbox" id="AreaBasedYes"></td>
+                    <td><input type="text" class="form-control" id="AreaBasedText"></td>
+                    <td><textarea class="form-control" id="AreaBasedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Dowel holes position tolerance checked as per Standards? (+-0.01mm)</td>
+                    <td><input type="checkbox" id="DowelNo"></td>
+                    <td><input type="checkbox" id="DowelYes"></td>
+                    <td><input type="text" class="form-control" id="DowelText"></td>
+                    <td><textarea class="form-control" id="DowelRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Perpendicularity given for functional and dowel holes?</td>
+                    <td><input type="checkbox" id="PerpendicularityNo"></td>
+                    <td><input type="checkbox" id="PerpendicularityYes"></td>
+                    <td><input type="text" class="form-control" id="PerpendicularityText"></td>
+                    <td><textarea class="form-control" id="PerpendicularityRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>All dimensions & Centre Line for holes mentioned</td>
+                    <td><input type="checkbox" id="HolesNo"></td>
+                    <td><input type="checkbox" id="HolesYes"></td>
+                    <td><input type="text" class="form-control" id="HolesText"></td>
+                    <td><textarea class="form-control" id="HolesRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Check Machining notes Added</td>
+                    <td><input type="checkbox" id="MachiningNo"></td>
+                    <td><input type="checkbox" id="MachiningYes"></td>
+                    <td><input type="text" class="form-control" id="MachiningText"></td>
+                    <td><textarea class="form-control" id="MachiningRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>For all counterbore and free hole tolerance if the pitch is more than 100mm tolerance should be
+                        ± 0.1MM</td>
+                    <td><input type="checkbox" id="CounterboreNo"></td>
+                    <td><input type="checkbox" id="CounterboreYes"></td>
+                    <td><input type="text" class="form-control" id="CounterboreText"></td>
+                    <td><textarea class="form-control" id="CounterboreRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Section views for hidden and other important features added?</td>
+                    <td><input type="checkbox" id="HiddenNo"></td>
+                    <td><input type="checkbox" id="HiddenYes"></td>
+                    <td><input type="text" class="form-control" id="HiddenText"></td>
+                    <td><textarea class="form-control" id="HiddenRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is counter bore properly conveyed for its orientation?</td>
+                    <td><input type="checkbox" id="OrientationNo"></td>
+                    <td><input type="checkbox" id="OrientationYes"></td>
+                    <td><input type="text" class="form-control" id="OrientationText"></td>
+                    <td><textarea class="form-control" id="OrientationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>All sharp edge to be chamfered</td>
+                    <td><input type="checkbox" id="ChamferedNo"></td>
+                    <td><input type="checkbox" id="ChamferedYes"></td>
+                    <td><input type="text" class="form-control" id="ChamferedText"></td>
+                    <td><textarea class="form-control" id="ChamferedRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="9" class="align-middle" style="font-weight: bold;">Weldments</td>
+                    <td rowspan="9" class="align-middle" style="font-weight: bold;">Drawing Checking</td>
+                    <td>Weldment cut list should be updated and added</td>
+                    <td><input type="checkbox" id="UpdatedNo"></td>
+                    <td><input type="checkbox" id="UpdatedYes"></td>
+                    <td><input type="text" class="form-control" id="UpdatedText"></td>
+                    <td><textarea class="form-control" id="UpdatedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Weld map to be added</td>
+                    <td><input type="checkbox" id="AddedNo"></td>
+                    <td><input type="checkbox" id="AddedYes"></td>
+                    <td><input type="text" class="form-control" id="AddedText"></td>
+                    <td><textarea class="form-control" id="AddedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Weldment notes is present</td>
+                    <td><input type="checkbox" id="PresentNo"></td>
+                    <td><input type="checkbox" id="PresentYes"></td>
+                    <td><input type="text" class="form-control" id="PresentText"></td>
+                    <td><textarea class="form-control" id="PresentRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Isometric view presence</td>
+                    <td><input type="checkbox" id="PresenceNo"></td>
+                    <td><input type="checkbox" id="PresenceYes"></td>
+                    <td><input type="text" class="form-control" id="PresenceText"></td>
+                    <td><textarea class="form-control" id="PresenceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Individual members/weldment dimensions to be given in separate page</td>
+                    <td><input type="checkbox" id="IndividualNo"></td>
+                    <td><input type="checkbox" id="IndividualYes"></td>
+                    <td><input type="text" class="form-control" id="IndividualText"></td>
+                    <td><textarea class="form-control" id="IndividualRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Powder coating / painting to be entered with RAL code</td>
+                    <td><input type="checkbox" id="PowderNo"></td>
+                    <td><input type="checkbox" id="PowderYes"></td>
+                    <td><input type="text" class="form-control" id="PowderText"></td>
+                    <td><textarea class="form-control" id="PowderRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Painting finish Glossy/Mate is mentioned.</td>
+                    <td><input type="checkbox" id="GlossyNo"></td>
+                    <td><input type="checkbox" id="GlossyYes"></td>
+                    <td><input type="text" class="form-control" id="GlossyText"></td>
+                    <td><textarea class="form-control" id="GlossyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Type of weld (Stitch/TAK/Continuous ) is mentioned</td>
+                    <td><input type="checkbox" id="StitchNo"></td>
+                    <td><input type="checkbox" id="StitchYes"></td>
+                    <td><input type="text" class="form-control" id="StitchText"></td>
+                    <td><textarea class="form-control" id="StitchRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Any special weld method suggestions required is mentioned</td>
+                    <td><input type="checkbox" id="WeldMethodNo"></td>
+                    <td><input type="checkbox" id="WeldMethodYes"></td>
+                    <td><input type="text" class="form-control" id="WeldMethodText"></td>
+                    <td><textarea class="form-control" id="WeldMethodRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="6" class="align-middle" style="font-weight: bold;">Sheet metal</td>
+                    <td rowspan="6" class="align-middle" style="font-weight: bold;">Drawing Checking</td>
+                    <td>Is the sheet thickness and type of sheet mentioned?</td>
+                    <td><input type="checkbox" id="ThicknessNo"></td>
+                    <td><input type="checkbox" id="ThicknessYes"></td>
+                    <td><input type="text" class="form-control" id="ThicknessText"></td>
+                    <td><textarea class="form-control" id="ThicknessRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Bending radius is more than 1.5T?</td>
+                    <td><input type="checkbox" id="BendingNo"></td>
+                    <td><input type="checkbox" id="BendingYes"></td>
+                    <td><input type="text" class="form-control" id="BendingText"></td>
+                    <td><textarea class="form-control" id="BendingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Unfolded view provided?</td>
+                    <td><input type="checkbox" id="UnfoldedNo"></td>
+                    <td><input type="checkbox" id="UnfoldedYes"></td>
+                    <td><input type="text" class="form-control" id="UnfoldedText"></td>
+                    <td><textarea class="form-control" id="UnfoldedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Unfolded view has over all dimensions, bending location and angle?</td>
+                    <td><input type="checkbox" id="LocationNo"></td>
+                    <td><input type="checkbox" id="LocationYes"></td>
+                    <td><input type="text" class="form-control" id="LocationText"></td>
+                    <td><textarea class="form-control" id="LocationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>AutoCAD drawing created with 1:1 Unfolded view?</td>
+                    <td><input type="checkbox" id="AutoCADNo"></td>
+                    <td><input type="checkbox" id="AutoCADYes"></td>
+                    <td><input type="text" class="form-control" id="AutoCADText"></td>
+                    <td><textarea class="form-control" id="AutoCADRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Have you ensured no cut-outs and holes interfere along sheet bending line?(Check in flat-pattern view)</td>
+                    <td><input type="checkbox" id="SheetBendingNo"></td>
+                    <td><input type="checkbox" id="SheetBendingYes"></td>
+                    <td><input type="text" class="form-control" id="SheetBendingText"></td>
+                    <td><textarea class="form-control" id="SheetBendingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

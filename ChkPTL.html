@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Schedule</title>
+    <link rel="stylesheet" href="./ChkPTL.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./ChkPTL.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./Content/logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">PROJECT SCHEDULE - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 111</div>
+                        <div id="originDate">Origin Date: 10.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 10.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="17" class="align-middle" style="font-weight: bold;">Project schedule</td>
+                    <td rowspan="10" class="align-middle" style="font-weight: bold;">Milestones and Key Dates</td>
+                    <td>Is the project kickoff completion date mentioned within 3 days after the PO is received from the
+                        customer?</td>
+                    <td><input type="checkbox" id="KickoffNo"></td>
+                    <td><input type="checkbox" id="KickoffYes"></td>
+                    <td><input type="text" class="form-control" id="KickoffText"></td>
+                    <td><textarea class="form-control" id="KickoffRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are design submission and approval dates broken down into key activities and tasks?</td>
+                    <td><input type="checkbox" id="DesignNo"></td>
+                    <td><input type="checkbox" id="DesignYes"></td>
+                    <td><input type="text" class="form-control" id="DesignText"></td>
+                    <td><textarea class="form-control" id="DesignRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are procurement timelines for long lead items considered?</td>
+                    <td><input type="checkbox" id="ProcurementYes"></td>
+                    <td><input type="checkbox" id="ProcurementNo"></td>
+                    <td><input type="text" class="form-control" id="ProcurementText"></td>
+                    <td><textarea class="form-control" id="ProcurementRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is there a timeline for manufacturing, assembly, and testing phases?</td>
+                    <td><input type="checkbox" id="TestingPhaseNo"></td>
+                    <td><input type="checkbox" id="TestingPhaseYes"></td>
+                    <td><input type="text" class="form-control" id="TestingPhaseText"></td>
+                    <td><textarea class="form-control" id="TestingPhaseRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are SCM procurement timelines defined? Note: Including indent-to-PO conversion dates</td>
+                    <td><input type="checkbox" id="SCMNo"></td>
+                    <td><input type="checkbox" id="SCMYes"></td>
+                    <td><input type="text" class="form-control" id="SCMText"></td>
+                    <td><textarea class="form-control" id="SCMRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are dates mentioned for Factory Acceptance Test (FAT) and Site Acceptance Test (SAT)?</td>
+                    <td><input type="checkbox" id="SiteAcceptNo"></td>
+                    <td><input type="checkbox" id="SiteAcceptYes"></td>
+                    <td><input type="text" class="form-control" id="SiteAcceptText"></td>
+                    <td><textarea class="form-control" id="SiteAcceptRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are dates considered for troubleshooting, modifications, or rework if required?</td>
+                    <td><input type="checkbox" id="TroubleshootingNo"></td>
+                    <td><input type="checkbox" id="TroubleshootingYes"></td>
+                    <td><input type="text" class="form-control" id="TroubleshootingText"></td>
+                    <td><textarea class="form-control" id="TroubleshootingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are dispatch and logistics timelines captured?</td>
+                    <td><input type="checkbox" id="LogisticsNo"></td>
+                    <td><input type="checkbox" id="LogisticsYes"></td>
+                    <td><input type="text" class="form-control" id="LogisticsText"></td>
+                    <td><textarea class="form-control" id="LogisticsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are tasks sequenced logically to avoid overlap or conflicts?</td>
+                    <td><input type="checkbox" id="ConflictsNo"></td>
+                    <td><input type="checkbox" id="ConflictsYes"></td>
+                    <td><input type="text" class="form-control" id="ConflictsText"></td>
+                    <td><textarea class="form-control" id="ConflictsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are internal trials and validation dates captured?</td>
+                    <td><input type="checkbox" id="InternalNo"></td>
+                    <td><input type="checkbox" id="InternalYes"></td>
+                    <td><input type="text" class="form-control" id="InternalText"></td>
+                    <td><textarea class="form-control" id="InternalRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="5" class="align-middle" style="font-weight: bold;">Risk Management and Compliance and
+                        Safety</td>
+                    <td>Are contingency plans defined for delays, material shortages, or unforeseen issues?</td>
+                    <td><input type="checkbox" id="ContingencyNo"></td>
+                    <td><input type="checkbox" id="ContingencyYes"></td>
+                    <td><input type="text" class="form-control" id="ContingencyText"></td>
+                    <td><textarea class="form-control" id="ContingencyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are customer approval timelines captured to avoid delays?</td>
+                    <td><input type="checkbox" id="CapturedNo"></td>
+                    <td><input type="checkbox" id="CapturedYes"></td>
+                    <td><input type="text" class="form-control" id="CapturedText"></td>
+                    <td><textarea class="form-control" id="CapturedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are timelines ensured for necessary certifications and approvals?</td>
+                    <td><input type="checkbox" id="CertificationsNo"></td>
+                    <td><input type="checkbox" id="CertificationsYes"></td>
+                    <td><input type="text" class="form-control" id="CertificationsText"></td>
+                    <td><textarea class="form-control" id="CertificationsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is buffer time defined for unexpected delays in material delivery?</td>
+                    <td><input type="checkbox" id="BufferTimeNo"></td>
+                    <td><input type="checkbox" id="BufferTimeYes"></td>
+                    <td><input type="text" class="form-control" id="BufferTimeText"></td>
+                    <td><textarea class="form-control" id="BufferTimeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is there a plan for audits, safety checks, and compliance verification?</td>
+                    <td><input type="checkbox" id="VerificationNo"></td>
+                    <td><input type="checkbox" id="VerificationYes"></td>
+                    <td><input type="text" class="form-control" id="VerificationText"></td>
+                    <td><textarea class="form-control" id="VerificationRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="2" class="align-middle" style="font-weight: bold;">Handover and Documentation</td>
+                    <td>Is time allocated for final documentation, training sessions, and customer handover?</td>
+                    <td><input type="checkbox" id="FinalNo"></td>
+                    <td><input type="checkbox" id="FinalYes"></td>
+                    <td><input type="text" class="form-control" id="FinalText"></td>
+                    <td><textarea class="form-control" id="FinalRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is buffer time captured for addressing post-handover issues?</td>
+                    <td><input type="checkbox" id="AddressingNo"></td>
+                    <td><input type="checkbox" id="AddressingYes"></td>
+                    <td><input type="text" class="form-control" id="AddressingText"></td>
+                    <td><textarea class="form-control" id="AddressingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

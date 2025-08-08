@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Materials</title>
+    <link rel="stylesheet" href="./ChkBom.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./ChkBom.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./Content/logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">BILL OF MATERIAL - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 109</div>
+                        <div id="originDate">Origin Date: 10.03.2025</div>
+                        <div>Revision No: 02</div>
+                        <div>Revision Date: 03.04.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="11" class="align-middle" style="font-weight: bold;">Selection of major BOM</td>
+                    <td rowspan="11" class="align-middle" style="font-weight: bold;">Application study</td>
+                    <td>PLC, HMI, VFD, Drive, Communication module, and other automation items are selected correctly
+                        with make, part number, and quantity</td>
+                    <td><input type="checkbox" id="PLCNo"></td>
+                    <td><input type="checkbox" id="PLCYes"></td>
+                    <td><input type="text" class="form-control" id="PLCText"></td>
+                    <td><textarea class="form-control" id="PLCRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>All switchgear items are selected correctly with make, part number, and quantity</td>
+                    <td><input type="checkbox" id="switchgearNo"></td>
+                    <td><input type="checkbox" id="switchgearNoYes"></td>
+                    <td><input type="text" class="form-control" id="switchgearNoText"></td>
+                    <td><textarea class="form-control" id="switchgearNoRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Panel, JB, other enclosures, and cooling systems are considered correctly with make, part
+                        number, and quantity</td>
+                    <td><input type="checkbox" id="PanelYes"></td>
+                    <td><input type="checkbox" id="PanelNo"></td>
+                    <td><input type="text" class="form-control" id="PanelText"></td>
+                    <td><textarea class="form-control" id="PanelRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Lead time is available for all the items and aligns with our project schedule</td>
+                    <td><input type="checkbox" id="LeadTimeNo"></td>
+                    <td><input type="checkbox" id="LeadTimeYes"></td>
+                    <td><input type="text" class="form-control" id="LeadTimeText"></td>
+                    <td><textarea class="form-control" id="LeadTimeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Costing is considered for all consumable items such as cable ties, conduit glands, cable trays,
+                        tags, signages, etc</td>
+                    <td><input type="checkbox" id="CostingNo"></td>
+                    <td><input type="checkbox" id="CostingYes"></td>
+                    <td><input type="text" class="form-control" id="CostingText"></td>
+                    <td><textarea class="form-control" id="CostingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Ensure the correct prices are considered for all items, along with calculation formulas and the
+                        total cost</td>
+                    <td><input type="checkbox" id="CorrectPriceNo"></td>
+                    <td><input type="checkbox" id="CorrectPriceYes"></td>
+                    <td><input type="text" class="form-control" id="CorrectPriceText"></td>
+                    <td><textarea class="form-control" id="CorrectPriceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Software licenses are considered for any special modules like OPC, communication, and others
+                    </td>
+                    <td><input type="checkbox" id="OPCNo"></td>
+                    <td><input type="checkbox" id="OPCYes"></td>
+                    <td><input type="text" class="form-control" id="OPCText"></td>
+                    <td><textarea class="form-control" id="OPCRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Active products must be considered and should not be phased out within 4 years. Even if phased
+                        out, a minimum of 10 years of service support is required</td>
+                    <td><input type="checkbox" id="ActiveProductsNo"></td>
+                    <td><input type="checkbox" id="ActiveProductsYes"></td>
+                    <td><input type="text" class="form-control" id="ActiveProductsText"></td>
+                    <td><textarea class="form-control" id="ActiveProductsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Pre-matured and recently launched products should not be selected</td>
+                    <td><input type="checkbox" id="LaunchedProductsNo"></td>
+                    <td><input type="checkbox" id="LaunchedProductsYes"></td>
+                    <td><input type="text" class="form-control" id="LaunchedProductsText"></td>
+                    <td><textarea class="form-control" id="LaunchedProductsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Safety items must be considered in costing</td>
+                    <td><input type="checkbox" id="SafetyNo"></td>
+                    <td><input type="checkbox" id="SafetyYes"></td>
+                    <td><input type="text" class="form-control" id="SafetyText"></td>
+                    <td><textarea class="form-control" id="SafetyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>A detailed cost breakup is required if any turnkey supplier quotation is considered for costing
+                    </td>
+                    <td><input type="checkbox" id="CostBreakupNo"></td>
+                    <td><input type="checkbox" id="CostBreakupYes"></td>
+                    <td><input type="text" class="form-control" id="CostBreakupText"></td>
+                    <td><textarea class="form-control" id="CostBreakupRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

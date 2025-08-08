@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indent</title>
+    <link rel="stylesheet" href="./Indent.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./Indent.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">INDENT - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 106</div>
+                        <div id="originDate">Origin Date: 01.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 01.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="20" class="align-middle" style="font-weight: bold;">General</td>
+                    <td rowspan="20" class="align-middle" style="font-weight: bold;">Checking</td>
+                    <td>Is all the parts are indented as per BOM generated from Solidworks sub assembly</td>
+                    <td><input type="checkbox" id="PartsNo"></td>
+                    <td><input type="checkbox" id="PartsYes"></td>
+                    <td><input type="text" class="form-control" id="PartsText"></td>
+                    <td><textarea class="form-control" id="PartsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is quantity entered as per Solidworks generated bom?</td>
+                    <td><input type="checkbox" id="QtyNo"></td>
+                    <td><input type="checkbox" id="QtyYes"></td>
+                    <td><input type="text" class="form-control" id="QtyText"></td>
+                    <td><textarea class="form-control" id="QtyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is project number mentioned</td>
+                    <td><input type="checkbox" id="PartNo"></td>
+                    <td><input type="checkbox" id="PartNOYes"></td>
+                    <td><input type="text" class="form-control" id="PartNOText"></td>
+                    <td><textarea class="form-control" id="PartNORemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the right material available?</td>
+                    <td><input type="checkbox" id="AvailableNo"></td>
+                    <td><input type="checkbox" id="AvailableYes"></td>
+                    <td><input type="text" class="form-control" id="AvailableText"></td>
+                    <td><textarea class="form-control" id="AvailableRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>If revised revision number mentioned?</td>
+                    <td><input type="checkbox" id="RevisionNo"></td>
+                    <td><input type="checkbox" id="RevisionNoYes"></td>
+                    <td><input type="text" class="form-control" id="RevisionNoText"></td>
+                    <td><textarea class="form-control" id="RevisionNoRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Presence of revision table</td>
+                    <td><input type="checkbox" id="RevisionTableNo"></td>
+                    <td><input type="checkbox" id="RevisionTableYes"></td>
+                    <td><input type="text" class="form-control" id="RevisionTableText"></td>
+                    <td><textarea class="form-control" id="RevisionTableRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is part weight available in kg?</td>
+                    <td><input type="checkbox" id="KGNo"></td>
+                    <td><input type="checkbox" id="KGYes"></td>
+                    <td><input type="text" class="form-control" id="KGText"></td>
+                    <td><textarea class="form-control" id="KGRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the project number is correct?</td>
+                    <td><input type="checkbox" id="CorrectNo"></td>
+                    <td><input type="checkbox" id="CorrectYes"></td>
+                    <td><input type="text" class="form-control" id="CorrectText"></td>
+                    <td><textarea class="form-control" id="CorrectRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the subassembly number and name is correct</td>
+                    <td><input type="checkbox" id="subassemblyNo"></td>
+                    <td><input type="checkbox" id="subassemblyNoYes"></td>
+                    <td><input type="text" class="form-control" id="subassemblyNoText"></td>
+                    <td><textarea class="form-control" id="subassemblyNoRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the Station / OP number is correct?</td>
+                    <td><input type="checkbox" id="StationNo"></td>
+                    <td><input type="checkbox" id="StationYes"></td>
+                    <td><input type="text" class="form-control" id="StationText"></td>
+                    <td><textarea class="form-control" id="StationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Indent cross checked by Process engineer?</td>
+                    <td><input type="checkbox" id="EngineerNo"></td>
+                    <td><input type="checkbox" id="EngineerYes"></td>
+                    <td><input type="text" class="form-control" id="EngineerText"></td>
+                    <td><textarea class="form-control" id="EngineerRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Right Part number mentioned</td>
+                    <td><input type="checkbox" id="RightPartNo"></td>
+                    <td><input type="checkbox" id="RightPartYes"></td>
+                    <td><input type="text" class="form-control" id="RightPartText"></td>
+                    <td><textarea class="form-control" id="RightPartRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Right Description mentioned</td>
+                    <td><input type="checkbox" id="DescriptionNo"></td>
+                    <td><input type="checkbox" id="DescriptionYes"></td>
+                    <td><input type="text" class="form-control" id="DescriptionText"></td>
+                    <td><textarea class="form-control" id="DescriptionRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Right specification mentioned?</td>
+                    <td><input type="checkbox" id="SpecificationNo"></td>
+                    <td><input type="checkbox" id="SpecificationYes"></td>
+                    <td><input type="text" class="form-control" id="SpecificationText"></td>
+                    <td><textarea class="form-control" id="SpecificationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Has the total parts been entered based on total quantity of subassembly required?</td>
+                    <td><input type="checkbox" id="TotalPartNo"></td>
+                    <td><input type="checkbox" id="TotalPartYes"></td>
+                    <td><input type="text" class="form-control" id="TotalPartText"></td>
+                    <td><textarea class="form-control" id="TotalPartRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Make of the producrt is mentioned?</td>
+                    <td><input type="checkbox" id="MakeOfProNo"></td>
+                    <td><input type="checkbox" id="MakeOfProYes"></td>
+                    <td><input type="text" class="form-control" id="MakeOfProText"></td>
+                    <td><textarea class="form-control" id="MakeOfProRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Any alternative make can be suggested for parts?</td>
+                    <td><input type="checkbox" id="AlternativeNo"></td>
+                    <td><input type="checkbox" id="AlternativeYes"></td>
+                    <td><input type="text" class="form-control" id="AlternativeText"></td>
+                    <td><textarea class="form-control" id="AlternativeRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Any special remarks needed and provided?</td>
+                    <td><input type="checkbox" id="SpecialNo"></td>
+                    <td><input type="checkbox" id="SpecialYes"></td>
+                    <td><input type="text" class="form-control" id="SpecialText"></td>
+                    <td><textarea class="form-control" id="SpecialRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Indent date is correct?</td>
+                    <td><input type="checkbox" id="IndentDateNo"></td>
+                    <td><input type="checkbox" id="IndentDateYes"></td>
+                    <td><input type="text" class="form-control" id="IndentDateText"></td>
+                    <td><textarea class="form-control" id="IndentDateRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Have you ensured Machine/station name plate drawing is released in the respective indent?</td>
+                    <td><input type="checkbox" id="PlateDrawingNo"></td>
+                    <td><input type="checkbox" id="PlateDrawingYes"></td>
+                    <td><input type="text" class="form-control" id="PlateDrawingText"></td>
+                    <td><textarea class="form-control" id="PlateDrawingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

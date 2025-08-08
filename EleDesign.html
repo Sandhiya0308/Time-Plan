@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Materials</title>
+    <link rel="stylesheet" href="./EleDesign.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./EleDesign.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">ELECTRICAL DESIGN - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 126</div>
+                        <div id="originDate">Origin Date: 03.04.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 03.04.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="13" class="align-middle" style="font-weight: bold;">Electrical Design</td>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">Power Supply</td>
+                    <td>Are Incoming power supply requirement and Load calculation considered?</td>
+                    <td><input type="checkbox" id="LoadCalculationNo"></td>
+                    <td><input type="checkbox" id="LoadCalculationYes"></td>
+                    <td><input type="text" class="form-control" id="LoadCalculationText"></td>
+                    <td><textarea class="form-control" id="LoadCalculationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Emergency Power Supply or UPS required?</td>
+                    <td><input type="checkbox" id="UPSNo"></td>
+                    <td><input type="checkbox" id="UPSYes"></td>
+                    <td><input type="text" class="form-control" id="UPSText"></td>
+                    <td><textarea class="form-control" id="UPSRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Circuit Breaker and Fuse Sizing done properly?</td>
+                    <td><input type="checkbox" id="FuseSizingYes"></td>
+                    <td><input type="checkbox" id="FuseSizingNo"></td>
+                    <td><input type="text" class="form-control" id="FuseSizingText"></td>
+                    <td><textarea class="form-control" id="FuseSizingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Wiring and Cables</td>
+                    <td>Is cable type and specification selected properly like shielded, flexible, M12, M8, D coded, X
+                        coded based on the application?</td>
+                    <td><input type="checkbox" id="ShieldedNo"></td>
+                    <td><input type="checkbox" id="ShieldedYes"></td>
+                    <td><input type="text" class="form-control" id="ShieldedText"></td>
+                    <td><textarea class="form-control" id="ShieldedRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is cable routing and management plan completed along with mechanical design team?</td>
+                    <td><input type="checkbox" id="MechDesignNo"></td>
+                    <td><input type="checkbox" id="MechDesignYes"></td>
+                    <td><input type="text" class="form-control" id="MechDesignText"></td>
+                    <td><textarea class="form-control" id="MechDesignRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is wiring and labelling considered as per standard?</td>
+                    <td><input type="checkbox" id="WiringNo"></td>
+                    <td><input type="checkbox" id="WiringYes"></td>
+                    <td><input type="text" class="form-control" id="WiringText"></td>
+                    <td><textarea class="form-control" id="WiringRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is clearance consider between High voltage and communication cable?</td>
+                    <td><input type="checkbox" id="ClearanceNo"></td>
+                    <td><input type="checkbox" id="ClearanceYes"></td>
+                    <td><input type="text" class="form-control" id="ClearanceText"></td>
+                    <td><textarea class="form-control" id="ClearanceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="align-middle" style="font-weight: bold;">Panel Design</td>
+                    <td>Is compliance with standard considered?</td>
+                    <td><input type="checkbox" id="ComplianceNo"></td>
+                    <td><input type="checkbox" id="ComplianceYes"></td>
+                    <td><input type="text" class="form-control" id="ComplianceText"></td>
+                    <td><textarea class="form-control" id="ComplianceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is GA and IGA drawing designed properly?</td>
+                    <td><input type="checkbox" id="IGANo"></td>
+                    <td><input type="checkbox" id="IGAYes"></td>
+                    <td><input type="text" class="form-control" id="IGAText"></td>
+                    <td><textarea class="form-control" id="IGARemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Safety consideration</td>
+                    <td>Is Estop,LC, Gate switch and safety relays considered correctly?</td>
+                    <td><input type="checkbox" id="EstopNo"></td>
+                    <td><input type="checkbox" id="EstopYes"></td>
+                    <td><input type="text" class="form-control" id="EstopText"></td>
+                    <td><textarea class="form-control" id="EstopRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Circuit Isolation Points designed correctly?</td>
+                    <td><input type="checkbox" id="IsolationNo"></td>
+                    <td><input type="checkbox" id="IsolationYes"></td>
+                    <td><input type="text" class="form-control" id="IsolationText"></td>
+                    <td><textarea class="form-control" id="IsolationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is overload, Leakage current detection switchgear items considered?</td>
+                    <td><input type="checkbox" id="LeakageNo"></td>
+                    <td><input type="checkbox" id="LeakageYes"></td>
+                    <td><input type="text" class="form-control" id="LeakageText"></td>
+                    <td><textarea class="form-control" id="LeakageRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is sil4 & Ple considered for Robotics application and Sil3 &Pld considered for other
+                        application?</td>
+                    <td><input type="checkbox" id="RoboticsNo"></td>
+                    <td><input type="checkbox" id="RoboticsYes"></td>
+                    <td><input type="text" class="form-control" id="RoboticsText"></td>
+                    <td><textarea class="form-control" id="RoboticsRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="11" class="align-middle" style="font-weight: bold;">PLC/HMI/IOT Design</td>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Hardware Selection</td>
+                    <td>Are PLC Brand and Model Selection and memory capacity selected properly?</td>
+                    <td><input type="checkbox" id="PLCNo"></td>
+                    <td><input type="checkbox" id="PLCYes"></td>
+                    <td><input type="text" class="form-control" id="PLCText"></td>
+                    <td><textarea class="form-control" id="PLCRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Input & Output module qty consider as per the requirement? And considered 20% spare</td>
+                    <td><input type="checkbox" id="IONo"></td>
+                    <td><input type="checkbox" id="IOYes"></td>
+                    <td><input type="text" class="form-control" id="IOText"></td>
+                    <td><textarea class="form-control" id="IORemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is system architecture developed as per the customer requirement and verified with standard
+                        selection tools Like Siemens TIA, Rockwell IAB, Mitsubishi selection tools and verified with
+                        software</td>
+                    <td><input type="checkbox" id="ArchitectureYes"></td>
+                    <td><input type="checkbox" id="ArchitectureNo"></td>
+                    <td><input type="text" class="form-control" id="ArchitectureText"></td>
+                    <td><textarea class="form-control" id="ArchitectureRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Analogue, communication and special module considered properly as per the project
+                        requirement?</td>
+                    <td><input type="checkbox" id="AnalogueYes"></td>
+                    <td><input type="checkbox" id="AnalogueNo"></td>
+                    <td><input type="text" class="form-control" id="AnalogueText"></td>
+                    <td><textarea class="form-control" id="AnalogueRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="align-middle" style="font-weight: bold;">HMI & IOT integration</td>
+                    <td>Is HMI screen size and Qty selected as per the customer requirement?</td>
+                    <td><input type="checkbox" id="HMINo"></td>
+                    <td><input type="checkbox" id="HMIYes"></td>
+                    <td><input type="text" class="form-control" id="HMIText"></td>
+                    <td><textarea class="form-control" id="HMIRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is OPC module or other communication module considered?</td>
+                    <td><input type="checkbox" id="OPCNo"></td>
+                    <td><input type="checkbox" id="OPCYes"></td>
+                    <td><input type="text" class="form-control" id="OPCText"></td>
+                    <td><textarea class="form-control" id="OPCRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is No of tags and Screens considered based on the requirement?</td>
+                    <td><input type="checkbox" id="ScreensNo"></td>
+                    <td><input type="checkbox" id="ScreensYes"></td>
+                    <td><input type="text" class="form-control" id="ScreensText"></td>
+                    <td><textarea class="form-control" id="ScreensRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="align-middle" style="font-weight: bold;">Network and Communication</td>
+                    <td>Is Communication Protocols Defined (e.g., Modbus, Profinet, OPC-UA)?</td>
+                    <td><input type="checkbox" id="ProtocolsNo"></td>
+                    <td><input type="checkbox" id="ProtocolsYes"></td>
+                    <td><input type="text" class="form-control" id="ProtocolsText"></td>
+                    <td><textarea class="form-control" id="ProtocolsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Network Topology Diagram Created? Like star, Ring</td>
+                    <td><input type="checkbox" id="TopologyNo"></td>
+                    <td><input type="checkbox" id="TopologyYes"></td>
+                    <td><input type="text" class="form-control" id="TopologyText"></td>
+                    <td><textarea class="form-control" id="TopologyRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is Ethernet Switches/Network Components Selected? Like managed and unmanged switches and No.of
+                        ports</td>
+                    <td><input type="checkbox" id="EthernetNo"></td>
+                    <td><input type="checkbox" id="EthernetYes"></td>
+                    <td><input type="text" class="form-control" id="EthernetText"></td>
+                    <td><textarea class="form-control" id="EthernetRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is data transfered speed & bandwidth requirement considered? Like 100Mbbs or 1Gbbs</td>
+                    <td><input type="checkbox" id="BandwidthNo"></td>
+                    <td><input type="checkbox" id="BandwidthYes"></td>
+                    <td><input type="text" class="form-control" id="BandwidthText"></td>
+                    <td><textarea class="form-control" id="BandwidthRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

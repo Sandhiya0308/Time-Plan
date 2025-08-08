@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FGA</title>
+    <link rel="stylesheet" href="./FGA.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./FGA.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div><br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">FINAL GENERAL ASSEMBLY DRAWING - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 120</div>
+                        <div id="originDate">Origin Date: 19.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 19.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="8" class="align-middle" style="font-weight: bold;">What is the Application</td>
+                    <td rowspan="8" class="align-middle" style="font-weight: bold;">Application study</td>
+                    <td>Has the number of station segregation done</td>
+                    <td><input type="checkbox" id="SegrigationNo"></td>
+                    <td><input type="checkbox" id="SegrigationYes"></td>
+                    <td><input type="text" class="form-control" id="SegrigationText"></td>
+                    <td><textarea class="form-control" id="SegrigationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Has all the process in the system is defined</td>
+                    <td><input type="checkbox" id="ProcessNo"></td>
+                    <td><input type="checkbox" id="ProcessYes"></td>
+                    <td><input type="text" class="form-control" id="ProcessText"></td>
+                    <td><textarea class="form-control" id="ProcessRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>The Concept general assembly drawing should have the complete working concept</td>
+                    <td><input type="checkbox" id="CmpltConceptYes"></td>
+                    <td><input type="checkbox" id="CmpltConceptNo"></td>
+                    <td><input type="text" class="form-control" id="CmpltConceptText"></td>
+                    <td><textarea class="form-control" id="CmpltConceptRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>The Concept general assembly drawing layout should have the overall dimension</td>
+                    <td><input type="checkbox" id="OverallDimensionYes"></td>
+                    <td><input type="checkbox" id="OverallDimensionNo"></td>
+                    <td><input type="text" class="form-control" id="OverallDimensionText"></td>
+                    <td><textarea class="form-control" id="OverallDimensionRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>The direction of the material flow to be mentioned in the Concept general assembly drawing</td>
+                    <td><input type="checkbox" id="DirectionYes"></td>
+                    <td><input type="checkbox" id="DirectionNo"></td>
+                    <td><input type="text" class="form-control" id="DirectionText"></td>
+                    <td><textarea class="form-control" id="DirectionRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Location of the input electrical power & Pneumatic power to be mentioned in Concept general
+                        assembly drawing</td>
+                    <td><input type="checkbox" id="LocationYes"></td>
+                    <td><input type="checkbox" id="LocationNo"></td>
+                    <td><input type="text" class="form-control" id="LocationText"></td>
+                    <td><textarea class="form-control" id="LocationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Major BOM</td>
+                    <td><input type="checkbox" id="BOMYes"></td>
+                    <td><input type="checkbox" id="BOMNo"></td>
+                    <td><input type="text" class="form-control" id="BOMText"></td>
+                    <td><textarea class="form-control" id="BOMRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Revision history of the Concept general assembly drawing</td>
+                    <td><input type="checkbox" id="HistoryYes"></td>
+                    <td><input type="checkbox" id="HistoryNo"></td>history
+                    <td><input type="text" class="form-control" id="HistoryText"></td>
+                    <td><textarea class="form-control" id="HistoryRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

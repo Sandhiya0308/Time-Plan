@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill of Materials</title>
+    <link rel="stylesheet" href="./ChkMDC.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./ChkMDC.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div>
+
+        <br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./Content/logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">MECHANICAL DESIGN - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 112</div>
+                        <div id="originDate">Origin Date: 10.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 10.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="14" class="align-middle" style="font-weight: bold;">Mechanical Design</td>
+                    <td rowspan="2" class="align-middle" style="font-weight: bold;">Finalized Mechanical Design Files
+                    </td>
+                    <td>Are CAD models (e.g., SolidWorks, AutoCAD) available, and is the process flow captured?</td>
+                    <td><input type="checkbox" id="CADModelsNo"></td>
+                    <td><input type="checkbox" id="CADModelsYes"></td>
+                    <td><input type="text" class="form-control" id="CADModelsText"></td>
+                    <td><textarea class="form-control" id="CADModelsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the Bill of Materials (BOM) available?</td>
+                    <td><input type="checkbox" id="BOMNo"></td>
+                    <td><input type="checkbox" id="BOMYes"></td>
+                    <td><input type="text" class="form-control" id="BOMText"></td>
+                    <td><textarea class="form-control" id="BOMRemarks"></textarea></td>
+                </tr>
+
+                <tr>
+                    <td rowspan="12" class="align-middle" style="font-weight: bold;">Electrical Design Requirements</td>
+                    <td>Are mounting locations and accessibility requirements considered?</td>
+                    <td><input type="checkbox" id="RequirementsYes"></td>
+                    <td><input type="checkbox" id="RequirementsNo"></td>
+                    <td><input type="text" class="form-control" id="RequirementsText"></td>
+                    <td><textarea class="form-control" id="RequirementsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are connector locations and cable routing pathways defined?</td>
+                    <td><input type="checkbox" id="PathwaysNo"></td>
+                    <td><input type="checkbox" id="PathwaysYes"></td>
+                    <td><input type="text" class="form-control" id="PathwaysText"></td>
+                    <td><textarea class="form-control" id="PathwaysRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is clearance for wiring and electrical components considered?</td>
+                    <td><input type="checkbox" id="ElecComponentsNo"></td>
+                    <td><input type="checkbox" id="ElecComponentsYes"></td>
+                    <td><input type="text" class="form-control" id="ElecComponentsText"></td>
+                    <td><textarea class="form-control" id="ElecComponentsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is sensor placement and its specifications considered?</td>
+                    <td><input type="checkbox" id="SensorNo"></td>
+                    <td><input type="checkbox" id="SensorYes"></td>
+                    <td><input type="text" class="form-control" id="SensorText"></td>
+                    <td><textarea class="form-control" id="SensorRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are actuator details (type, power, etc.) considered?</td>
+                    <td><input type="checkbox" id="ActuatorNo"></td>
+                    <td><input type="checkbox" id="ActuatorYes"></td>
+                    <td><input type="text" class="form-control" id="ActuatorText"></td>
+                    <td><textarea class="form-control" id="ActuatorRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are control unit mounting specifications considered?</td>
+                    <td><input type="checkbox" id="ControlUnitNo"></td>
+                    <td><input type="checkbox" id="ControlUnitYes"></td>
+                    <td><input type="text" class="form-control" id="ControlUnitText"></td>
+                    <td><textarea class="form-control" id="ControlUnitRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are ventilation or cooling solutions considered?</td>
+                    <td><input type="checkbox" id="VentilationNo"></td>
+                    <td><input type="checkbox" id="VentilationYes"></td>
+                    <td><input type="text" class="form-control" id="VentilationText"></td>
+                    <td><textarea class="form-control" id="VentilationRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the location of panels, switches, buttons, and displays, etc considered?</td>
+                    <td><input type="checkbox" id="PanelsNo"></td>
+                    <td><input type="checkbox" id="PanelsYes"></td>
+                    <td><input type="text" class="form-control" id="PanelsText"></td>
+                    <td><textarea class="form-control" id="PanelsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the accessibility of electrical components for maintenance considered?</td>
+                    <td><input type="checkbox" id="AccessibilityNo"></td>
+                    <td><input type="checkbox" id="AccessibilityYes"></td>
+                    <td><input type="text" class="form-control" id="AccessibilityText"></td>
+                    <td><textarea class="form-control" id="AccessibilityRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are cable entry/exit points considered?</td>
+                    <td><input type="checkbox" id="EntryExitNo"></td>
+                    <td><input type="checkbox" id="EntryExitYes"></td>
+                    <td><input type="text" class="form-control" id="EntryExitText"></td>
+                    <td><textarea class="form-control" id="EntryExitRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Are clips, ties, conduits, and cable trays specified in the design?</td>
+                    <td><input type="checkbox" id="DesignNo"></td>
+                    <td><input type="checkbox" id="DesignYes"></td>
+                    <td><input type="text" class="form-control" id="DesignText"></td>
+                    <td><textarea class="form-control" id="DesignRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is the sequence of operation document available?</td>
+                    <td><input type="checkbox" id="SequenceNo"></td>
+                    <td><input type="checkbox" id="SequenceYes"></td>
+                    <td><input type="text" class="form-control" id="SequenceText"></td>
+                    <td><textarea class="form-control" id="SequenceRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

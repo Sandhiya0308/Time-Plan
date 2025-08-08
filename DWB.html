@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Work Book</title>
+    <link rel="stylesheet" href="./DWB.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External Styles and Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./DWb.js"></script>
+</head>
+
+<body>
+
+    <div class="container-fluid my-3" id="contentToPrint">
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary btn-sm"
+                onclick="window.location.href='/CheckList/CheckList.html'">Back</button>
+        </div><br>
+
+        <!-- Table Header -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-2">
+                        <img src="./logo.png" class="logo" alt="Logo">
+                    </th>
+                    <th class="col-7 checklist">DESIGN WORK BOOK - CHECKLIST</th>
+                    <th class="col-3 text-start">
+                        <div>Document No: DC / R / 116</div>
+                        <div id="originDate">Origin Date: 19.03.2025</div>
+                        <div>Revision No: 01</div>
+                        <div>Revision Date: 19.03.2025</div>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+
+        <!-- Project Details -->
+        <div class="row mb-3" id="contentToPrint">
+            <div class="col-md-2">
+                <label class="fw-bold">Project NO:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectNo">
+            </div>
+            <div class="col-md-2">
+                <label class="fw-bold">Project Name:</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="ProjectName">
+            </div>
+        </div>
+
+        <!-- Main Checklist Table -->
+        <table class="table table-bordered">
+            <thead class="text-center">
+                <tr>
+                    <th>Function Category</th>
+                    <th>Active Category</th>
+                    <th>Points</th>
+                    <th>No</th>
+                    <th>Yes</th>
+                    <th>Documents / Link / Comments / Email</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="17" class="align-middle" style="font-weight: bold;">Calculation</td>
+                    <td rowspan="17" class="align-middle" style="font-weight: bold;">Drawing Checking</td>
+                    <td>Is calculation for all actuators are done</td>
+                    <td><input type="checkbox" id="ActuatorsNo"></td>
+                    <td><input type="checkbox" id="ActuatorsYes"></td>
+                    <td><input type="text" class="form-control" id="ActuatorsText"></td>
+                    <td><textarea class="form-control" id="ActuatorsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all motors are done</td>
+                    <td><input type="checkbox" id="MotorsNo"></td>
+                    <td><input type="checkbox" id="MotorsYes"></td>
+                    <td><input type="text" class="form-control" id="MotorsText"></td>
+                    <td><textarea class="form-control" id="MotorsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all gearbox are done</td>
+                    <td><input type="checkbox" id="GearboxNo"></td>
+                    <td><input type="checkbox" id="GearboxYes"></td>
+                    <td><input type="text" class="form-control" id="GearboxText"></td>
+                    <td><textarea class="form-control" id="GearboxRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all ballscrew are done</td>
+                    <td><input type="checkbox" id="BallScrewYes"></td>
+                    <td><input type="checkbox" id="BallScrewNo"></td>
+                    <td><input type="text" class="form-control" id="BallScrewText"></td>
+                    <td><textarea class="form-control" id="BallScrewRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all coulpling are done</td>
+                    <td><input type="checkbox" id="CoulplingNo"></td>
+                    <td><input type="checkbox" id="CoulplingYes"></td>
+                    <td><input type="text" class="form-control" id="CoulplingText"></td>
+                    <td><textarea class="form-control" id="CoulplingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all LMRail are done</td>
+                    <td><input type="checkbox" id="LMRailYes"></td>
+                    <td><input type="checkbox" id="LMRailNo"></td>
+                    <td><input type="text" class="form-control" id="LMRailText"></td>
+                    <td><textarea class="form-control" id="LMRailRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all LM Shaft are done</td>
+                    <td><input type="checkbox" id="LMShaftNo"></td>
+                    <td><input type="checkbox" id="LMShaftYes"></td>
+                    <td><input type="text" class="form-control" id="LMShaftText"></td>
+                    <td><textarea class="form-control" id="LMShaftRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all bearings are done</td>
+                    <td><input type="checkbox" id="BearingsYes"></td>
+                    <td><input type="checkbox" id="BearingsNo"></td>
+                    <td><input type="text" class="form-control" id="BearingsText"></td>
+                    <td><textarea class="form-control" id="BearingsRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all levelling foot are done</td>
+                    <td><input type="checkbox" id="LevellingNo"></td>
+                    <td><input type="checkbox" id="LevellingYes"></td>
+                    <td><input type="text" class="form-control" id="LevellingText"></td>
+                    <td><textarea class="form-control" id="LevellingRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all load cell are done</td>
+                    <td><input type="checkbox" id="LoadCellYes"></td>
+                    <td><input type="checkbox" id="LoadCellNo"></td>
+                    <td><input type="text" class="form-control" id="LoadCellText"></td>
+                    <td><textarea class="form-control" id="LoadCellRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all LVDT are done</td>
+                    <td><input type="checkbox" id="LVDTNo"></td>
+                    <td><input type="checkbox" id="LVDTYes"></td>
+                    <td><input type="text" class="form-control" id="LVDTText"></td>
+                    <td><textarea class="form-control" id="LVDTRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all profile and accessories are done</td>
+                    <td><input type="checkbox" id="ProfileYes"></td>
+                    <td><input type="checkbox" id="ProfileNo"></td>
+                    <td><input type="text" class="form-control" id="ProfileText"></td>
+                    <td><textarea class="form-control" id="ProfileRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all Robot are done</td>
+                    <td><input type="checkbox" id="RobotNo"></td>
+                    <td><input type="checkbox" id="RobotYes"></td>
+                    <td><input type="text" class="form-control" id="RobotText"></td>
+                    <td><textarea class="form-control" id="RobotRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all servo slide are done</td>
+                    <td><input type="checkbox" id="ServoSlideYes"></td>
+                    <td><input type="checkbox" id="ServoSlideNo"></td>
+                    <td><input type="text" class="form-control" id="ServoSlideText"></td>
+                    <td><textarea class="form-control" id="ServoSlideRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all linear track are done</td>
+                    <td><input type="checkbox" id="LineTrackNo"></td>
+                    <td><input type="checkbox" id="LineTrackYes"></td>
+                    <td><input type="text" class="form-control" id="LineTrackText"></td>
+                    <td><textarea class="form-control" id="LineTrackRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is calculation for all lifter are done</td>
+                    <td><input type="checkbox" id="LifterYes"></td>
+                    <td><input type="checkbox" id="LifterNo"></td>
+                    <td><input type="text" class="form-control" id="LifterText"></td>
+                    <td><textarea class="form-control" id="LifterRemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Is DFMEA for process in design are done</td>
+                    <td><input type="checkbox" id="DFMEANo"></td>
+                    <td><input type="checkbox" id="DFMEAYes"></td>
+                    <td><input type="text" class="form-control" id="DFMEAText"></td>
+                    <td><textarea class="form-control" id="DFMEARemarks"></textarea></td>
+                </tr>
+                <tr>
+                    <th>Comments</th>
+                    <td colspan="6"><textarea class="form-control" rows="2" id="Comments"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Approval Table -->
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="col-4">Prepared by</th>
+                    <th class="col-4">Reviewed by</th>
+                    <th class="col-4">Approved by</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" class="form-control" id="PreparedBy"></td>
+                    <td><input type="text" class="form-control" id="ReviewedBy"></td>
+                    <td><input type="text" class="form-control" id="ApprovedBy"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-1 text-end">
+                <!-- <button class="btn btn-success" onclick="exportToExcel()" id="SubmitBtn">Submit</button> -->
+                <button class="btn btn-success" id="generatePDF" value="Save As PDF"
+                    onclick="saveAsPDF()">Submit</button>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-primary" onclick="window.location.href='/CheckList/CheckList.html'"
+                    id="BackBtn">Back</button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <span style="color: green; font-weight: bold; text-align: center;font-size: larger;">Saved
+                                successfully!!!</span>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-2">
+                                <button class="btn btn-primary btn-sm" data-bs-dismiss="modal" id="Submit"
+                                    onclick="Submit()">OK</button>
+                            </div>
+                            <div class="col-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
